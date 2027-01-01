@@ -1,0 +1,2566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🌍 世界生活模拟器 · 富豪版</title>
+<meta name="description" content="环球生活、投资、创作、社交、建国的模拟游戏">
+<meta name="theme-color" content="#0f1a12">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(ellipse at top,#23301f,#0b0d0c 60%) fixed;color:#eadfc4;min-height:100vh;font-family:system-ui,-apple-system,sans-serif;line-height:1.5}
+.card{min-width:0;border-radius:1rem;border:1px solid rgba(217,178,59,.15);background:rgba(0,0,0,.4);padding:.75rem}
+.btn{min-height:2.5rem;cursor:pointer;border-radius:9999px;border:1px solid rgba(217,178,59,.25);background:rgba(217,178,59,.1);padding:.375rem .75rem;font-size:.875rem;font-weight:600;transition:transform .1s;color:#eadfc4}
+.btn:active{transform:scale(.95)}.btn:disabled{cursor:default;opacity:.4}
+.btn-gold{border-color:transparent;background:linear-gradient(to bottom right,#fcd34d,#ca8a04);color:#1c1917}
+.input{min-width:0;border-radius:.75rem;border:1px solid #57534e;background:#0c0a09;padding:.5rem .75rem;font-size:1rem;outline:none;color:#eadfc4}
+.input:focus{border-color:#fbbf24}
+.sub{font-size:.75rem;line-height:1.25rem;color:#a8a29e}
+h3.h{margin-top:1.25rem;margin-bottom:.5rem;font-size:1rem;font-weight:700;color:#fcd34d}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:.5rem}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem}
+.grid-5{display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.flex{display:flex}.flex-wrap{flex-wrap:wrap}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}
+.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}
+.text-center{text-align:center}.flex-col{flex-direction:column}
+.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}
+.mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.my-1{margin-top:.25rem;margin-bottom:.25rem}.my-2{margin-top:.5rem;margin-bottom:.5rem}
+.p-2{padding:.5rem}.p-3{padding:.75rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-3{padding-left:.75rem;padding-right:.75rem}
+.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}
+.text-xs{font-size:.75rem}.text-sm{font-size:.875rem}.text-lg{font-size:1.125rem}.text-xl{font-size:1.25rem}.text-2xl{font-size:1.5rem}.text-3xl{font-size:1.875rem}.text-5xl{font-size:3rem}
+.font-bold{font-weight:700}.font-black{font-weight:900}
+.text-amber-200{color:#fde68a}.text-amber-300{color:#fcd34d}.text-emerald-300{color:#6ee7b7}.text-emerald-400{color:#34d399}
+.text-red-400{color:#f87171}.text-sky-300{color:#7dd3fc}.text-stone-400{color:#a8a29e}
+.text-stone-900{color:#1c1917}.text-white{color:#fff}
+.bg-black{background:#000}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-2xl{border-radius:1rem}
+.w-full{width:100%}.max-w-2xl{max-width:42rem}.mx-auto{margin-left:auto;margin-right:auto}
+.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}
+.space-y-1>*+*{margin-top:.25rem}.space-y-2>*+*{margin-top:.5rem}.space-y-3>*+*{margin-top:.75rem}
+.border-t{border-top:1px solid rgba(217,178,59,.15)}.border-b{border-bottom:1px solid rgba(217,178,59,.15)}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.break-words{word-wrap:break-word;overflow-wrap:break-word}
+.whitespace-pre-wrap{white-space:pre-wrap}
+.sticky{position:sticky}.fixed{position:fixed}.top-0{top:0}.bottom-0{bottom:0}.left-0{left:0}.right-0{right:0}
+.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}
+.shrink-0{flex-shrink:0}.min-w-0{min-width:0}.flex-1{flex:1}
+select.input{appearance:auto}
+textarea.input{resize:vertical;font-family:inherit}
+details summary{cursor:pointer;color:#a8a29e}
+@media(min-width:640px){.sm-grid-3{grid-template-columns:repeat(3,1fr)}}
+#app{padding-bottom:5rem;max-width:42rem;margin:0 auto;padding-left:.625rem;padding-right:.625rem}
+header{position:sticky;top:0;z-index:10;border-bottom:2px solid #854d0e;background:rgba(20,25,15,.95);padding:.5rem .625rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;max-width:42rem;margin:0 auto;border-top:1px solid #854d0e;background:#0b100b;padding:.25rem;display:grid;grid-template-columns:repeat(5,1fr)}
+nav button{cursor:pointer;border-radius:.75rem;padding:.25rem 0;font-size:.6875rem;border:none;background:transparent;color:#a8a29e}
+nav button.active{background:rgba(217,178,59,.15);color:#fcd34d}
+nav .icon{font-size:1.25rem;display:block}
+.toast{position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);z-index:30;width:max-content;max-width:92vw;border-radius:1rem;border:1px solid #854d0e;background:rgba(0,0,0,.95);padding:.5rem 1rem;font-size:.875rem;white-space:pre-line}
+.header-stats{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:.375rem;font-size:.6875rem;color:#a8a29e;margin-top:.375rem}
+.header-stats>div{min-width:0;border-radius:.75rem;background:rgba(0,0,0,.5);padding:.25rem .5rem}
+.header-stats b{display:block;font-size:.875rem;color:#6ee7b7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.progress-bar{height:.375rem;border-radius:9999px;background:rgba(255,255,255,.1);overflow:hidden;margin:.25rem 0}
+.progress-bar>div{height:100%;background:#fbbf24;border-radius:9999px;transition:width .3s}
+canvas{touch-action:none;background:#fff;border-radius:.75rem;width:100%;max-width:20rem;margin:0 auto;display:block}
+.chat-box{height:20rem;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem}
+.chat-msg{max-width:85%;border-radius:1rem;padding:.5rem .75rem;font-size:.875rem;word-wrap:break-word}
+.chat-msg.me{align-self:flex-end;background:#15803d}
+.chat-msg.other{align-self:flex-start;background:rgba(255,255,255,.1)}
+.chat-msg .who{font-size:.625rem;color:#7dd3fc}
+.tab-bar{display:flex;gap:.375rem;overflow-x:auto;padding-bottom:.25rem;margin-top:.75rem}
+.tab-bar button{flex-shrink:0}
+.card-title{color:#fde68a;font-weight:700}
+.card-sub{color:#a8a29e;font-size:.75rem;line-height:1.25rem}
+.card-btns{margin-top:auto;display:flex;flex-wrap:wrap;gap:.375rem;padding-top:.375rem}
+.hidden{display:none}
+.red-dot{position:absolute;top:.25rem;right:25%;width:.5rem;height:.5rem;border-radius:50%;background:#ef4444}
+.mines-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-width:16rem;margin:0 auto}
+.mines-cell{aspect-ratio:1;border-radius:2px;font-size:.75rem;font-weight:700;border:none;cursor:pointer;color:#7dd3fc}
+.mines-cell.open{background:#292524}.mines-cell.closed{background:#78716c;color:#fff}
+.g2048-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.375rem;border-radius:.75rem;background:#292524;padding:.5rem;max-width:16rem;margin:0 auto}
+.g2048-cell{aspect-ratio:1;display:grid;place-items:center;border-radius:.5rem;font-size:1.25rem;font-weight:700;color:#fff}
+.snake-grid{aspect-ratio:1;max-width:16rem;margin:0 auto;display:grid;gap:1px;border-radius:.5rem;background:#292524;padding:.25rem}
+.snake-cell{border-radius:1px}
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.375rem;max-width:16rem;margin:0 auto}
+.memory-cell{aspect-ratio:1;border-radius:.75rem;background:#312e81;font-size:1.5rem;border:none;cursor:pointer;color:#fff}
+.achievement{border-radius:9999px;border:1px solid;padding:.25rem .75rem;font-size:.875rem}
+.achievement.ok{border-color:#fbbf24;background:rgba(251,191,36,.2)}
+.achievement.no{border-color:rgba(255,255,255,.1);opacity:.4}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" class="toast hidden" role="status"></div>
+
+<script>
+"use strict";
+
+// ========== GAME DATA: world.ts ==========
+const CITIES = {
+  hongkong: { name: '香港', at: [22.3, 114.2], live: 11000, tax: .1,
+    food: [['茶餐厅早餐', 55, 4], ['深井烧鹅', 150, 8], ['云吞面', 45, 4]],
+    act: [['天星小轮看维港', 6, 6], ['太平山缆车', 100, 10], ['迪士尼一日', 650, 22]],
+    play: ['沙田赛马·独赢', 100, 6, .14, 550],
+    jobs: [['茶餐厅侍应', 17000, 0], ['金融分析员', 38000, 24], ['基金经理', 120000, 60]],
+    goods: [['太古城两房', 11000000], ['丰田 Alphard', 800000], ['劳力士迪通拿', 200000], ['苏富比油画', 3000000], ['荷李活道官窑瓷', 5000000], ['二手公务机', 30000000], ['西贡游艇', 20000000]],
+    home: [.0375, .01, '非住宅与住宅税率不同；内地买家与本地非永居同按从价印花税缴纳'] },
+  shanghai: { name: '上海', at: [31.2, 121.5], live: 6000, tax: .12,
+    food: [['南翔小笼', 40, 5], ['本帮红烧肉', 98, 7], ['蟹粉豆腐', 128, 8]],
+    act: [['外滩夜走', 0, 5], ['东方明珠', 199, 10], ['上海迪士尼', 599, 22]],
+    play: ['福彩刮刮乐', 20, 3, .25, 50],
+    jobs: [['便利店店员', 7500, 0], ['程序员', 22000, 12], ['技术总监', 65000, 60]],
+    goods: [['浦东两房', 7000000], ['特斯拉 Model Y', 300000], ['欧米茄海马', 60000], ['海派名家画作', 2000000], ['明清家具', 3500000], ['公务机', 25000000], ['淀山湖游艇', 8000000]],
+    home: [.015, .01, '非沪籍需在沪连续缴纳社保/个税满 12 个月'] },
+  tokyo: { name: '东京', at: [35.7, 139.7], visa: 'jp', live: 8000, tax: .18,
+    food: [['筑地寿司', 260, 10], ['一兰拉面', 60, 6], ['天妇罗定食', 120, 7]],
+    act: [['浅草寺', 0, 6], ['东京晴空塔', 130, 9], ['箱根温泉', 900, 20]],
+    play: ['年末 Jumbo 宝くじ', 15, 3, .1, 16],
+    jobs: [['居酒屋店员', 12000, 0], ['IT 工程师', 28000, 24], ['外资高管', 75000, 60]],
+    goods: [['目黑区公寓', 6000000], ['丰田皇冠', 300000], ['Grand Seiko', 60000], ['浮世绘藏品', 800000], ['古伊万里瓷器', 400000], ['公务机', 28000000], ['横滨游艇', 12000000]],
+    home: [.04, .033, '外国人可买永久产权，无外国人附加税；购入后 20 天内需做外汇法报告'] },
+  singapore: { name: '新加坡', at: [1.35, 103.8], live: 11000, tax: .08,
+    food: [['海南鸡饭', 30, 5], ['辣椒螃蟹', 420, 13], ['叻沙', 35, 5]],
+    act: [['鱼尾狮公园', 0, 5], ['滨海湾花园', 180, 11], ['夜间野生动物园', 300, 15]],
+    play: ['TOTO 彩票', 6, 3, .018, 55],
+    jobs: [['餐厅服务员', 13000, 0], ['数据分析师', 32000, 24], ['区域总监', 90000, 60]],
+    goods: [['滨海湾公寓(condo)', 9000000], ['丰田凯美瑞(不含拥车证)', 500000], ['百达翡丽', 350000], ['南洋画派油画', 3000000], ['峇峇娘惹古董', 500000], ['公务机', 33000000], ['圣淘沙游艇', 24000000]],
+    home: [.64, .01, '外国人只能较自由地购买公寓，需缴 60% 额外印花税(ABSD)加买方印花税'] },
+  dubai: { name: '迪拜', at: [25.2, 55.3], live: 10000, tax: 0,
+    food: [['阿拉伯烤肉', 90, 7], ['椰枣咖啡', 40, 4], ['帆船酒店下午茶', 900, 18]],
+    act: [['老城水上的士', 2, 5], ['哈利法塔', 340, 13], ['沙漠冲沙', 450, 18]],
+    play: ['免税店百万美元抽奖', 1950, 8, .0002, 7100000],
+    jobs: [['酒店服务生', 9000, 0], ['工程项目经理', 45000, 24], ['能源高管', 130000, 60]],
+    goods: [['码头区两房', 5000000], ['丰田陆巡', 600000], ['理查德米勒', 2500000], ['中东当代艺术', 2000000], ['古董波斯地毯', 800000], ['公务机', 50000000], ['码头豪华游艇', 30000000]],
+    home: [.04, .02, '外国人限在永久产权区购买；过户费 4% 交土地局'] },
+  london: { name: '伦敦', at: [51.5, -0.1], visa: 'uk', live: 14000, tax: .25,
+    food: [['炸鱼薯条', 130, 6], ['英式下午茶', 550, 14], ['肉馅饼', 90, 5]],
+    act: [['大英博物馆', 0, 9], ['伦敦塔桥', 150, 8], ['西区音乐剧', 700, 19]],
+    play: ['足球博彩店投注', 90, 6, .32, 230],
+    jobs: [['咖啡师', 19000, 0], ['会计师', 40000, 24], ['律所合伙人', 150000, 60]],
+    goods: [['二区两居公寓', 7000000], ['路虎揽胜', 1000000], ['劳力士', 120000], ['佳士得油画', 4000000], ['乔治时期银器', 300000], ['公务机', 35000000], ['南安普顿游艇', 22000000]],
+    home: [.055, .0, '非英国居民加征 2%；名下已有住房再加 5%'] },
+  paris: { name: '巴黎', at: [48.9, 2.35], visa: 'eu', live: 11000, tax: .25,
+    food: [['可颂配咖啡', 60, 5], ['法式蜗牛', 180, 8], ['马卡龙礼盒', 220, 8]],
+    act: [['埃菲尔铁塔', 280, 13], ['卢浮宫', 180, 12], ['塞纳河游船', 150, 10]],
+    play: ['FDJ 刮刮卡', 25, 3, .25, 60],
+    jobs: [['面包房帮工', 14000, 0], ['时尚买手', 30000, 24], ['奢侈品区域总监', 80000, 60]],
+    goods: [['左岸公寓', 8000000], ['雪铁龙 DS', 400000], ['卡地亚腕表', 90000], ['印象派小品', 6000000], ['路易十五式家具', 700000], ['公务机', 38000000], ['蔚蓝海岸游艇', 23000000]],
+    home: [.075, .04, '须经公证人(notaire)过户，税费约 7–8%'] },
+  rome: { name: '罗马', at: [41.9, 12.5], visa: 'eu', live: 8500, tax: .27,
+    food: [['卡邦尼意面', 110, 8], ['罗马披萨', 80, 6], ['提拉米苏', 50, 6]],
+    act: [['斗兽场', 140, 12], ['梵蒂冈博物馆', 160, 13], ['台伯河漫步', 0, 5]],
+    play: ['许愿池投币', 8, 7, 0, 0],
+    jobs: [['冰淇淋店员', 11000, 0], ['文物修复师', 20000, 24], ['酒店总经理', 55000, 60]],
+    goods: [['古城区公寓', 4500000], ['玛莎拉蒂 Grecale', 800000], ['沛纳海', 60000], ['意大利油画', 1500000], ['文艺复兴风格雕塑', 900000], ['公务机', 30000000], ['那不勒斯游艇', 19000000]],
+    home: [.09, .03, '第二套房注册税较高；非欧盟公民购房须符合对等原则'] },
+  newyork: { name: '纽约', at: [40.7, -74], visa: 'us', live: 18000, tax: .28,
+    food: [['热狗', 35, 3], ['Joe\'s 披萨', 30, 5], ['牛排馆晚餐', 800, 18]],
+    act: [['中央公园', 0, 7], ['自由女神轮渡', 180, 10], ['百老汇', 1000, 22]],
+    play: ['Powerball 彩票', 15, 3, .04, 30],
+    jobs: [['餐厅帮工', 22000, 0], ['软件工程师', 80000, 24], ['对冲基金经理', 250000, 60]],
+    goods: [['曼哈顿一居', 8000000], ['保时捷 911', 900000], ['劳力士金表', 300000], ['当代艺术画作', 5000000], ['美国联邦时期家具', 600000], ['公务机', 40000000], ['长岛游艇', 25000000]],
+    home: [.035, 0, 'Condo 外国人可买；成交价超 100 万美元另缴豪宅税'] },
+  sydney: { name: '悉尼', at: [-33.9, 151.2], visa: 'au', live: 12000, tax: .22,
+    food: [['澳式肉派', 35, 4], ['和牛牛排', 300, 12], ['鱼市场海鲜', 260, 11]],
+    act: [['邦迪海滩', 0, 8], ['歌剧院演出', 500, 17], ['海港大桥攀登', 1500, 22]],
+    play: ['Lucky Lotteries 彩票', 25, 3, .08, 60],
+    jobs: [['农场/餐厅工', 18000, 0], ['注册护士', 35000, 24], ['矿业总监', 110000, 60]],
+    goods: [['楼花新公寓', 4500000], ['丰田兰德酷路泽', 500000], ['帝舵腕表', 35000], ['原住民艺术画作', 400000], ['殖民时期古董', 300000], ['公务机', 32000000], ['悉尼港游艇', 21000000]],
+    home: [.135, .0, '2029 年 6 月前外国人禁买二手房，只能买新房/楼花，另缴外国买家附加税和审批费'] },
+  houston: { name: '休斯敦', at: [29.8, -95.4], visa: 'us', live: 11000, tax: .2,
+    food: [['德州烤牛胸', 180, 11], ['墨西哥塔可', 40, 5], ['克里奥尔小龙虾', 200, 10]],
+    act: [['NASA 约翰逊航天中心', 220, 16], ['牛仔竞技 Rodeo', 300, 15], ['持证靶场体验', 600, 14]],
+    play: ['德州乐透', 15, 3, .04, 30],
+    jobs: [['牧场帮工', 20000, 0], ['石油工程师', 70000, 24], ['能源公司 VP', 190000, 60]],
+    goods: [['休斯敦住宅', 3200000], ['休斯敦座驾(皮卡/SUV)', 360000], ['机械腕表', 64000], ['本地画作', 480000], ['本地古董', 240000], ['公务机', 24000000], ['游艇', 9600000]],
+    home: [.03, .0, '德州无州所得税，但房产税较高'] },
+  anchorage: { name: '阿拉斯加', at: [61.2, -149.9], visa: 'us', live: 12000, tax: .2,
+    food: [['帝王蟹', 600, 15], ['野生三文鱼', 180, 9], ['驯鹿肉肠', 90, 6]],
+    act: [['看极光', 800, 20], ['冰川徒步', 1200, 19], ['观鲸船', 1000, 18]],
+    play: ['冰河解冻时间竞猜', 20, 4, .03, 400],
+    jobs: [['鱼厂季节工', 22000, 0], ['飞行员', 60000, 24], ['渔业公司总裁', 150000, 60]],
+    goods: [['阿拉斯加住宅', 2800000], ['阿拉斯加座驾(皮卡/SUV)', 315000], ['机械腕表', 56000], ['本地画作', 420000], ['本地古董', 210000], ['公务机', 21000000], ['游艇', 8400000]],
+    home: [.025, .0, '买小木屋要先确认道路与供水'] },
+  zurich: { name: '苏黎世', at: [47.4, 8.5], visa: 'eu', live: 20000, tax: .2,
+    food: [['奶酪火锅', 320, 11], ['瑞士巧克力', 150, 8], ['苏黎世小牛肉', 380, 12]],
+    act: [['少女峰一日', 2200, 24], ['苏黎世湖游船', 250, 9], ['滑雪场', 900, 20]],
+    play: ['Swiss Lotto', 20, 3, .06, 50],
+    jobs: [['酒店服务员', 30000, 0], ['私人银行家', 90000, 24], ['药企高管', 220000, 60]],
+    goods: [['苏黎世住宅', 8800000], ['苏黎世座驾(皮卡/SUV)', 990000], ['机械腕表', 176000], ['本地画作', 1320000], ['本地古董', 660000], ['公务机', 66000000], ['游艇', 26400000]],
+    home: [.03, .02, '外国非居民购房受 Lex Koller 法严格限制'] },
+  prague: { name: '布拉格', at: [50.1, 14.4], visa: 'eu', live: 6500, tax: .2,
+    food: [['捷克烤猪肘', 140, 11], ['皮尔森啤酒', 25, 5], ['烟囱卷', 40, 5]],
+    act: [['查理大桥', 0, 8], ['老城天文钟', 80, 7], ['运动射击场', 500, 14]],
+    play: ['Sportka 彩票', 10, 2, .05, 40],
+    jobs: [['餐厅服务员', 9000, 0], ['游戏开发者', 28000, 24], ['车企总监', 75000, 60]],
+    goods: [['布拉格住宅', 2800000], ['布拉格座驾(皮卡/SUV)', 315000], ['机械腕表', 56000], ['本地画作', 420000], ['本地古董', 210000], ['公务机', 21000000], ['游艇', 8400000]],
+    home: [.01, .03, '外国人可购房'] },
+  queenstown: { name: '新西兰皇后镇', at: [-45, 168.7], visa: 'nz', live: 12000, tax: .22,
+    food: [['鹿肉排', 220, 10], ['Fergburger', 80, 7], ['南岛羊排', 260, 11]],
+    act: [['蹦极', 1000, 24], ['米尔福德峡湾', 900, 21], ['飞钓', 600, 14]],
+    play: ['NZ Lotto', 10, 2, .04, 30],
+    jobs: [['果园采摘', 16000, 0], ['滑雪教练', 24000, 12], ['度假村总经理', 70000, 60]],
+    goods: [['皇后镇住宅', 4400000], ['皇后镇座驾(皮卡/SUV)', 495000], ['机械腕表', 88000], ['本地画作', 660000], ['本地古董', 330000], ['公务机', 33000000], ['游艇', 13200000]],
+    home: [.03, .02, '2018 年起多数外国人禁买现房'] },
+  windhoek: { name: '纳米比亚', at: [-22.6, 17.1], visa: 'na', live: 6000, tax: .25,
+    food: [['非洲烤肉 Braai', 120, 10], ['大羚羊排', 180, 11], ['牛肉干 Biltong', 40, 5]],
+    act: [['索苏斯盐沼红沙丘', 800, 22], ['埃托沙摄影游猎', 1500, 23], ['大西洋海钓', 700, 15]],
+    play: ['赌场老虎机体验', 100, 6, .2, 350],
+    jobs: [['营地帮工', 4000, 0], ['矿业工程师', 30000, 24], ['保护区负责人', 60000, 60]],
+    goods: [['温得和克住宅', 2000000], ['温得和克座驾(皮卡/SUV)', 225000], ['机械腕表', 40000], ['本地画作', 300000], ['本地古董', 150000], ['公务机', 15000000], ['游艇', 6000000]],
+    home: [.08, .03, '外国人可买城市房产，农牧用地受限'] },
+  sanya: { name: '三亚', at: [18.25, 109.5], live: 5500, tax: .1,
+    food: [['海鲜大排档', 200, 11], ['清补凉', 15, 5], ['文昌鸡', 90, 7]],
+    act: [['亚龙湾', 0, 9], ['蜈支洲岛潜水', 500, 18], ['游艇出海海钓', 1500, 21]],
+    play: ['体彩大乐透', 10, 2, .06, 20],
+    jobs: [['酒店前台', 5500, 0], ['潜水教练', 15000, 12], ['度假区总经理', 60000, 60]],
+    goods: [['三亚住宅', 3600000], ['三亚座驾(皮卡/SUV)', 405000], ['机械腕表', 72000], ['本地画作', 540000], ['本地古董', 270000], ['公务机', 27000000], ['游艇', 10800000]],
+    home: [.025, .01, '海南限购，非本省户籍需社保记录'] },
+};
+
+const VISAS = {
+  jp: ['日本签证', 720, 7, 30000], uk: ['英国访客签', 1300, 21, 50000], eu: ['申根签证', 720, 15, 30000],
+  us: ['美国 B1/B2', 1320, 100, 50000], au: ['澳洲访客签', 1180, 28, 50000],
+  nz: ['新西兰访客签', 1500, 25, 50000], na: ['纳米比亚电子签', 700, 10, 20000],
+};
+const TYPES = ['house', 'car', 'watch', 'painting', 'antique', 'plane', 'yacht'];
+const ICONS = { house: '🏘️', car: '🚗', watch: '⌚', painting: '🎨', antique: '🏺', plane: '✈️', yacht: '🛥️', visa: '🛂', permit: '🪪', gun: '🎯', island: '🏝️' };
+const UPKEEP = { house: .0018, car: -.005, plane: -.004, yacht: -.005 };
+
+const SNAGS = {
+  docs: ['材料不齐或格式不对，被退回', [['受理窗口经办员', '要一份书面补件清单', 0, 3, .55], ['窗口值班主管', '复核清单、确认可接受的替代材料', 0, 5, .65], ['持牌代办/翻译公证公司', '代为补件、翻译、公证', 1500, 7, .9], ['政务投诉热线', '督办受理单位限期答复', 0, 15, 1]]],
+  funds: ['资金来源审查没通过（银行要看钱是怎么来的）', [['银行客户经理', '列出需要的完税、工资、交易证明', 0, 3, .45], ['银行合规部', '提交完整资金链条做人工复核', 0, 10, .6], ['注册会计师', '出具资金来源说明报告', 8000, 10, .85], ['跨境合规律师', '用境外合法收入重组付款方案', 30000, 20, 1]]],
+  refused: ['签证/审批被拒', [['签证中心咨询员', '解读拒签信，查缺什么', 200, 3, .25], ['持牌移民顾问', '重做材料和行程说明后再递', 3000, 30, .6], ['资深移民律师', '出法律意见，补强约束力后重新递交', 20000, 90, .9]]],
+  eligibility: ['系统显示资格存疑（记录对不上）', [['受理经办员', '核对录入信息', 0, 3, .5], ['登记中心科长', '跨部门调取社保/出入境记录', 0, 7, .7], ['房产/行政律师', '提交异议和证明材料', 6000, 14, .9], ['行政复议机关', '依法复核', 0, 60, 1]]],
+  seller: ['卖家临时反悔、加价', [['你的经纪人', '重新沟通底价', 0, 2, .45], ['中介门店经理', '按意向书条款出面协调', 0, 4, .65], ['签约律师', '发律师函主张定金条款', 5000, 10, .9], ['仲裁机构', '裁决按原合同履行', 12000, 45, 1]]],
+  bid: ['这一轮没拍到（名额少、出价不够）', [['经销商顾问', '下一轮按新行情重新出价', 0, 30, .35], ['拍牌/投标代理', '分析成交价走势后代拍', 2000, 30, .55], ['提高预算再投', '按高位价格出价，基本能中', 20000, 30, .95]]],
+  fake: ['真伪或来源存疑', [['拍卖行专家', '提供来源与流传记录', 0, 5, .4], ['独立鉴定机构', '做材质与笔触检测', 12000, 14, .75], ['学术委员会', '权威复鉴并出证书', 40000, 30, .95], ['艺术法律师', '要求换拍品或解除后重新成交', 30000, 30, 1]]],
+  survey: ['检验发现缺陷，暂时不能交割', [['卖方技术经理', '让卖方整改', 0, 10, .45], ['独立验船/适航师', '复检并列出强制整改项', 20000, 14, .75], ['海事/航空律师', '把维修费写进合同由卖方承担', 40000, 20, .95], ['更换标的', '换一台同级别现货', 10000, 45, 1]]],
+  queue: ['热门款没现货，要排队或"配货"', [['专柜销售', '登记等待名单', 0, 30, .35], ['门店经理', '凭消费记录申请配额', 0, 30, .55], ['正规二级市场经销商', '带保卡现货，需付溢价', 8000, 5, 1]]]
+};
+
+// ========== CATALOG ==========
+function g(cat, id, name, price, extra = {}) { return { id, cat, name, price, ...extra }; }
+const GOODS = [
+  g("食品日用", "groceries", "一周生鲜采购", 500, { consume: true, health: 6, joy: 2 }),
+  g("食品日用", "organic", "有机食材月箱", 3000, { consume: true, health: 15, joy: 4 }),
+  g("食品日用", "milktea", "奶茶", 25, { consume: true, joy: 2, health: -1 }),
+  g("食品日用", "toiletries", "日用品大礼包", 300, { consume: true, joy: 1, health: 1 }),
+  g("食品日用", "maotai", "陈年佳酿", 3500, { resale: 1.1, note: "可收藏转卖" }),
+  g("服饰", "tshirt", "基本款衣服", 200, { joy: 2, resale: .2 }),
+  g("服饰", "suit", "高定西装/礼服", 60000, { joy: 8, resale: .35 }),
+  g("服饰", "sneaker", "限量球鞋", 3000, { joy: 5, resale: 1.3 }),
+  g("服饰", "bag", "爱马仕风格手袋", 120000, { joy: 9, resale: 1.15 }),
+  g("数码", "phone", "旗舰手机", 9999, { joy: 6, resale: .55 }),
+  g("数码", "laptop", "笔记本电脑", 14999, { joy: 6, resale: .55, note: "可玩电脑游戏" }),
+  g("数码", "gamingpc", "顶配水冷游戏主机", 45000, { joy: 12, resale: .6, note: "可玩电脑游戏" }),
+  g("数码", "camera", "专业相机", 30000, { joy: 6, resale: .6, note: "短视频播放量 +20%" }),
+  g("数码", "drone", "航拍无人机", 12000, { joy: 7, resale: .5, note: "短视频播放量 +10%" }),
+  g("数码", "vr", "VR 头显", 6000, { joy: 8, resale: .5 }),
+  g("网络", "router", "万兆软路由 + Mesh", 5000, { resale: .5, note: "服务器收益 +5%" }),
+  g("网络", "starlink", "卫星互联网终端", 2900, { resale: .6, note: "可联网（中国大陆不提供服务）" }),
+  g("网络", "nas", "家庭 NAS 存储", 8000, { resale: .55, joy: 3 }),
+  g("服务器", "vps", "云服务器(年付)", 2000, { resale: 0, compute: 250, power: 0, note: "建站接单" }),
+  g("服务器", "tower", "塔式服务器 双路CPU", 60000, { resale: .6, compute: 3500, power: 500 }),
+  g("服务器", "gpu4", "4×GPU 工作站", 350000, { resale: .65, compute: 22000, power: 2500 }),
+  g("服务器", "gpu8", "8×H200 级 AI 服务器", 2800000, { resale: .7, compute: 160000, power: 12000 }),
+  g("服务器", "rack", "NVL72 级整机柜", 28000000, { resale: .7, compute: 1500000, power: 130000 }),
+  g("服务器", "cluster", "万卡超算集群", 1500000000, { resale: .65, compute: 70000000, power: 8000000, note: "富豪专属" }),
+  g("家居电器", "sofa", "真皮沙发", 18000, { joy: 6, resale: .35 }),
+  g("家居电器", "bed", "智能床垫", 25000, { joy: 7, health: 10, resale: .3 }),
+  g("家居电器", "tv", "100 寸电视 + 影院音响", 40000, { joy: 10, resale: .4 }),
+  g("家居电器", "appliance", "全屋家电套装", 60000, { joy: 8, resale: .35 }),
+  g("家居电器", "piano", "三角钢琴", 280000, { joy: 10, resale: .7 }),
+  g("出行运动", "bike", "碳纤维公路车", 30000, { joy: 6, health: 8, resale: .5 }),
+  g("出行运动", "moped", "电动车", 4000, { joy: 3, resale: .5 }),
+  g("出行运动", "supercar", "超级跑车(赛道版)", 5800000, { joy: 20, resale: .8 }),
+  g("出行运动", "fishing", "海钓装备", 8000, { joy: 5, resale: .5, note: "可钓鱼" }),
+  g("出行运动", "ski", "滑雪装备", 12000, { joy: 6, resale: .4 }),
+  g("出行运动", "camping", "露营/狩猎营具", 6000, { joy: 5, resale: .45 }),
+  g("健康学习", "medkit", "家庭医药箱", 400, { consume: true, health: 5 }),
+  g("健康学习", "vitamin", "营养补剂", 800, { consume: true, health: 8 }),
+  g("健康学习", "books", "书籍一批", 600, { consume: true, joy: 5 }),
+  g("健康学习", "artkit", "专业画具", 3000, { resale: .4, note: "画作品质 +10" }),
+];
+
+const PLANS = [
+  { id: "sim", name: "手机流量套餐", monthly: 128, note: "手机上网" },
+  { id: "fiber", name: "千兆光纤宽带", monthly: 299, note: "电脑与服务器联网" },
+  { id: "dedicated", name: "企业专线 10G", monthly: 20000, note: "服务器收益 +15%" },
+  { id: "streaming", name: "影音会员合集", monthly: 150, note: "每月快乐 +5" },
+  { id: "insurance", name: "高端全球医疗险", monthly: 3000, note: "就医费用减 90%" },
+  { id: "butler", name: "私人管家团队", monthly: 80000, note: "每月健康、快乐 +15" },
+];
+
+const VIPS = [
+  { id: "black", name: "黑金管家卡", price: 2000000, days: 365, perk: "所有办事流程耗时减半、卡住概率减半" },
+  { id: "lounge", name: "全球航空尊享", price: 50000, days: 365, perk: "机票 6 折" },
+  { id: "xprem", name: "X Premium+", price: 3000, days: 365, perk: "X 曝光与涨粉 ×3，蓝标" },
+  { id: "qqsvip", name: "QQ 超级会员", price: 300, days: 365, perk: "QQ 尊贵标识" },
+  { id: "wxpro", name: "微信商业认证", price: 1000, days: 365, perk: "朋友圈带货收入 ×2" },
+  { id: "tgprem", name: "Telegram Premium", price: 400, days: 365, perk: "专属标识" },
+  { id: "douyin", name: "抖音/快手 流量包", price: 100000, days: 90, perk: "抖音快手播放 ×3" },
+  { id: "bili", name: "B站年度大会员", price: 233, days: 365, perk: "B站播放 ×1.5" },
+  { id: "gamevip", name: "游戏至尊 VIP", price: 6480, days: 365, perk: "小游戏奖励 ×2" },
+  { id: "aivip", name: "超级 AI 尊享版", price: 200000, days: 365, perk: "AI 可一键办妥任何待办事项" },
+];
+
+const MARKET = [
+  { sym: "AAPL", name: "苹果", kind: "美股", base: 1900, vol: .025, drift: .0003 },
+  { sym: "NVDA", name: "英伟达", kind: "美股", base: 1300, vol: .04, drift: .0006 },
+  { sym: "TSLA", name: "特斯拉", kind: "美股", base: 2200, vol: .05, drift: .0002 },
+  { sym: "700", name: "腾讯控股", kind: "港股", base: 450, vol: .025, drift: .0003 },
+  { sym: "600519", name: "贵州茅台", kind: "A股", base: 1500, vol: .018, drift: .0002 },
+  { sym: "BYD", name: "比亚迪", kind: "A股", base: 300, vol: .028, drift: .0004 },
+  { sym: "SPY", name: "标普500 ETF", kind: "基金", base: 4200, vol: .011, drift: .0004 },
+  { sym: "GOLD", name: "黄金(克)", kind: "商品", base: 750, vol: .01, drift: .00025 },
+  { sym: "BTC", name: "比特币", kind: "加密", base: 650000, vol: .045, drift: .0006 },
+  { sym: "ETH", name: "以太坊", kind: "加密", base: 24000, vol: .055, drift: .0004 },
+  { sym: "SOL", name: "Solana", kind: "加密", base: 1100, vol: .07, drift: .0003 },
+  { sym: "DOGE", name: "狗狗币", kind: "加密", base: 1.4, vol: .1, drift: -.0003 },
+];
+
+const LOOT = [
+  { id: "potion", name: "回血药水", icon: "🧪", base: 20, rarity: "普通" },
+  { id: "sword", name: "寒铁长剑", icon: "🗡️", base: 120, rarity: "普通" },
+  { id: "shield", name: "龙鳞盾", icon: "🛡️", base: 600, rarity: "稀有" },
+  { id: "skin", name: "星空皮肤", icon: "✨", base: 1500, rarity: "稀有" },
+  { id: "mount", name: "机甲坐骑", icon: "🦾", base: 6000, rarity: "史诗" },
+  { id: "pet", name: "幼年神龙", icon: "🐉", base: 20000, rarity: "传说" },
+  { id: "crown", name: "创世王冠", icon: "👑", base: 100000, rarity: "神话" },
+];
+
+const GUN_CITIES = {
+  houston: { law: "外国非移民一般禁止持枪，持有效狩猎执照是法定例外。游戏内只对访客开放长枪。",
+    steps: [["办理德州狩猎执照", "州公园与野生动物部", 2300, 2, 0], ["提供州内住所证明", "房东/酒店与律师", 500, 5, .15], ["联邦背景审查 NICS", "持牌枪店(FFL)", 300, 3, .15]] },
+  anchorage: { law: "同美国联邦法：访客需狩猎执照 + 背景审查。", steps: [["办理阿拉斯加狩猎执照", "渔猎局", 2500, 2, 0], ["提供州内住所证明", "房东与律师", 500, 5, .15], ["联邦背景审查 NICS", "持牌枪店(FFL)", 300, 3, .15]] },
+  zurich: { law: "需瑞士居留资格，向州警察局申请武器购买许可(WES)。", steps: [["犯罪记录证明", "司法部门", 300, 14, .1], ["武器购买许可 WES", "州警察局", 500, 30, .2], ["安全培训", "射击协会", 3000, 7, .1]] },
+  prague: { law: "需捷克居留，体检、考试后取得持枪执照。", steps: [["持枪体检与心理评估", "指定医生", 600, 7, .1], ["理论与实操考试", "考官", 1200, 30, .3], ["警察局核发执照", "辖区警察局", 500, 30, .15]] },
+  queenstown: { law: "访客可为狩猎申请 Visitor Firearms Licence；2019 年起大多数半自动枪被禁。", steps: [["预约持牌猎场/枪会邀请信", "猎场向导", 1000, 5, .1], ["访客持枪执照", "枪械安全局", 400, 30, .25]] },
+};
+const GUN_RESIDENT = ["zurich", "prague"];
+const GUNS = [
+  { id: "bolt", name: "栓动猎步枪", price: 12000, handgun: false },
+  { id: "shotgun", name: "双管猎枪", price: 18000, handgun: false },
+  { id: "premium", name: "手工雕花收藏猎枪", price: 480000, handgun: false },
+  { id: "sport", name: "运动手枪(仅居民)", price: 9000, handgun: true },
+];
+
+const HUNTS = {
+  houston: [{ id: "hog", name: "野猪清除狩猎", fee: 2500, rate: .75, loot: 1200, note: "入侵物种" }, { id: "deer", name: "白尾鹿季", fee: 9000, rate: .55, loot: 6000, note: "按标签限额" }],
+  anchorage: [{ id: "caribou", name: "驯鹿荒野狩猎", fee: 30000, rate: .5, loot: 18000, note: "抽签/限额" }, { id: "blacktail", name: "锡特卡黑尾鹿", fee: 15000, rate: .6, loot: 8000, note: "限额" }],
+  queenstown: [{ id: "reddeer", name: "红鹿向导狩猎", fee: 35000, rate: .65, loot: 25000, note: "专业向导" }, { id: "tahr", name: "高山塔尔羊", fee: 25000, rate: .5, loot: 15000, note: "生态控制物种" }],
+  windhoek: [{ id: "warthog", name: "疣猪追踪", fee: 6000, rate: .8, loot: 3000, note: "须职业猎人陪同" }, { id: "kudu", name: "大羚羊配额狩猎", fee: 28000, rate: .6, loot: 16000, note: "持配额与职业猎人" }],
+};
+
+const ISLANDS = [
+  { id: "canada", name: "加拿大新斯科舍小岛", price: 2600000, size: 40000 },
+  { id: "panama", name: "巴拿马珍珠群岛私人岛", price: 18000000, size: 150000 },
+  { id: "bahamas", name: "巴哈马私人岛", price: 90000000, size: 600000 },
+  { id: "fiji", name: "斐济永久产权岛", price: 160000000, size: 1500000 },
+  { id: "greek", name: "希腊爱奥尼亚海岛", price: 60000000, size: 800000 },
+];
+const BUILDINGS = [
+  { id: "power", name: "太阳能电站", cost: 8000000, pop: 20, income: 60000 },
+  { id: "water", name: "海水淡化厂", cost: 6000000, pop: 50, income: 20000 },
+  { id: "port", name: "深水码头", cost: 30000000, pop: 100, income: 500000 },
+  { id: "resort", name: "度假村", cost: 80000000, pop: 300, income: 2200000 },
+  { id: "school", name: "学校与医院", cost: 25000000, pop: 400, income: 50000 },
+  { id: "dc", name: "海岛数据中心", cost: 120000000, pop: 100, income: 2800000 },
+  { id: "airport", name: "小型机场", cost: 200000000, pop: 500, income: 3000000 },
+];
+const HISTORY = [
+  ["1803", "路易斯安那购地", "美国以约 1500 万美元向法国购得约 214 万平方公里。"],
+  ["1819", "佛罗里达", "《亚当斯—奥尼斯条约》：西班牙割让佛罗里达。"],
+  ["1853", "加兹登购地", "美国以 1000 万美元向墨西哥购买约 7.7 万平方公里。"],
+  ["1867", "阿拉斯加", "美国以 720 万美元向俄国购买约 150 万平方公里。"],
+  ["1917", "丹属西印度群岛", "美国以 2500 万美元金币向丹麦购得。"],
+  ["1958", "瓜达尔", "巴基斯坦向阿曼购回瓜达尔飞地。"],
+  ["1967", "西兰公国", "在英国外海废弃平台上自称建国，未获承认。"],
+  ["2015", "利伯兰", "在克罗地亚与塞尔维亚争议河岸自称建国，未获承认。"],
+];
+const ALLIES = ["珊瑚群岛共和国(虚构)", "北风联邦(虚构)", "金沙酋长国(虚构)", "翡翠王国(虚构)", "云顶公国(虚构)", "蓝湾合众国(虚构)"];
+
+const FEEDS = [
+  { id: "x", name: "X", icon: "𝕏", video: false },
+  { id: "moments", name: "朋友圈", icon: "🌿", video: false },
+  { id: "douyin", name: "抖音", icon: "🎵", video: true },
+  { id: "kuaishou", name: "快手", icon: "📹", video: true },
+  { id: "bili", name: "哔哩哔哩", icon: "📺", video: true },
+];
+const CONTACTS = [
+  { id: "mom", app: "wechat", name: "妈妈", icon: "👩", style: "关心", tail: ["记得按时吃饭！", "钱够不够花？", "啥时候回家呀？"] },
+  { id: "boss", app: "wechat", name: "王总", icon: "👔", style: "生意", tail: ["回头一起喝茶聊聊项目。", "这个可以投。", "把方案发我。"] },
+  { id: "group", app: "wechat", name: "相亲相爱一家人(群)", icon: "👨‍👩‍👧", style: "群", tail: ["🌹🌹🌹", "转发：震惊！早起的好处", "抢到红包了哈哈"] },
+  { id: "qqbro", app: "qq", name: "网吧老铁", icon: "🎮", style: "兄弟", tail: ["上号上号！", "6 啊", "带带我！"] },
+  { id: "qqgirl", app: "qq", name: "初中同桌", icon: "🎀", style: "怀旧", tail: ["好久不见呀～", "你还记得那时候吗", "哈哈哈哈"] },
+  { id: "tgdev", app: "tg", name: "Alex (开发者群)", icon: "🧑‍💻", style: "技术", tail: ["先看日志。", "服务器加内存。", "LGTM 🚀"] },
+  { id: "tgcoin", app: "tg", name: "币圈神秘人", icon: "🕶️", style: "可疑", tail: ["稳赚 100 倍，先打 1 BTC 给我", "内部消息，懂的都懂", "私聊给你地址"] },
+];
+
+const GENRES = ["小说", "玄幻", "科幻", "商业传记", "诗集", "旅行随笔", "菜谱"];
+const DEGREES = [
+  { id: "cook", name: "厨艺证书", price: 30000, days: 90, exp: 3 },
+  { id: "pilot", name: "私人飞行执照", price: 400000, days: 180, exp: 6 },
+  { id: "mba", name: "MBA", price: 600000, days: 365, exp: 24 },
+  { id: "phd", name: "计算机博士", price: 300000, days: 1095, exp: 48 },
+];
+const PETS = [["🐕", "金毛犬", 5000], ["🐈", "布偶猫", 8000], ["🐎", "纯血赛马", 800000], ["🐠", "海水鱼缸", 50000]];
+const NPC_RICH = [["硅谷火箭人", 2.6e12], ["云商老爸", 1.8e12], ["奢侈品教父", 1.4e12], ["股神爷爷", 1e12], ["矿泉水大王", 4.5e11], ["港岛地产叔", 2.4e11], ["游戏公司老板", 8e10], ["楼下包租婆", 8e8]];
+
+const NICKS = ["小草莓🍓", "打工人阿强", "风中追风", "momo", "奶茶续命", "北漂小王", "Crypto老猫", "吃瓜群众", "深夜emo", "理工直男", "Luna", "老股民张叔", "是个大美女", "用户9527"];
+const TOPICS = [
+  [/钱|富|买了|豪|亿|房|车|游艇|飞机/, ["老板还缺挂件吗？", "酸了酸了🍋", "求带！V我50", "这就是有钱人的朴实无华", "理性发言：别露富"]],
+  [/吃|饭|美食|火锅|奶茶|菜/, ["看饿了！", "求店名📍", "深夜放毒是吧", "这家我去过，确实香"]],
+  [/股|币|比特|BTC|投资|涨|跌/i, ["我刚上车就跌了😭", "别喊单，谨慎点", "梭哈是一种智慧（不是）", "抄底抄在半山腰"]],
+  [/旅|玩|海|山|猎|钓|岛/, ["风景绝了！", "带上我！", "机票多少钱？", "想辞职去旅行了"]],
+  [/累|难过|伤心|烦|哭|失眠/, ["抱抱🫂", "早点休息，明天会好的", "要不要出来吃个饭？", "我也是，一起加油"]],
+  [/？|\?|怎么|吗|求/, ["同问！", "蹲一个答案", "问问超级AI呗", "我觉得可以试试"]],
+  [/书|画|作品|写/, ["已下单支持！", "画得好有感觉", "催更催更📚", "大师！"]],
+];
+const GENERIC = ["哈哈哈哈哈", "第一！", "说得好👍", "路过帮顶", "真的假的？", "笑死", "支持一下", "关注了", "这个角度很新鲜", "不太认同，但尊重"];
+
+const STARTERS = ["那天的风从海上吹来，", "我从来没想过，一个普通的决定会改变一切：", "公元2099年，最后一座灯塔仍然亮着。", "赚到第一个一亿之后，我发现", "少年握紧了那把生锈的剑，"];
+const MIDDLES = ["街角的灯忽明忽暗，像在提醒我什么。", "所有人都说这不可能，可我偏要试一试。", "她笑了笑，把一张泛黄的地图推到我面前。", "钱能买到游艇，却买不回那个夏天。", "远处传来钟声，命运的齿轮开始转动。", "我深吸一口气，推开了那扇门。", "直到多年以后我才明白，答案一直在身边。"];
+
+const SUITS = "♠♥♦♣", RANKS = ["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
+
+// ========== STATE HELPERS ==========
+class Fail extends Error {}
+function fail(m) { throw new Fail(m); }
+
+function fmt(n) {
+  const a = Math.abs(n), s = n < 0 ? "-" : "";
+  if (a >= 1e12) return s + "¥" + (a / 1e12).toFixed(2) + "万亿";
+  if (a >= 1e8) return s + "¥" + (a / 1e8).toFixed(2) + "亿";
+  return s + "¥" + (a < 100 && a % 1 ? a.toFixed(2) : Math.round(a).toLocaleString("zh-CN"));
+}
+
+function rand(n) { return Math.floor(Math.random() * n); }
+function pick(a) { return a[rand(a.length)]; }
+function clamp(n, lo = 0, hi = 100) { return Math.max(lo, Math.min(hi, Math.round(n))); }
+function here(s) { return CITIES[s.city]; }
+function hasVip(s, id) { return (s.vip[id] ?? -1) > s.day; }
+function addHappy(s, n) { s.happiness = clamp(s.happiness + n); }
+function addHealth(s, n) { s.health = clamp(s.health + n); }
+function news(s, t) { s.news = ["第" + (s.day + 1) + "天 · " + t, ...s.news].slice(0, 30); }
+function pay(s, n) {
+  if (!(n >= 0) || !Number.isFinite(n)) fail("金额无效");
+  if (n > s.balance) fail("余额不足，需要 " + fmt(n));
+  s.balance -= n;
+}
+function online(s) { return !!s.inv.phone && (s.plans.sim || s.plans.fiber || (s.inv.starlink && s.city !== "shanghai" && s.city !== "sanya")); }
+function hasPC(s) { return !!(s.inv.laptop || s.inv.gamingpc); }
+
+function serverIncome(s) {
+  let compute = 0, watts = 0;
+  for (const g2 of GOODS) {
+    const q = s.inv[g2.id] || 0;
+    if (g2.compute && q) { compute += g2.compute * q; watts += (g2.power || 0) * q; }
+  }
+  if (!s.plans.fiber && !s.plans.dedicated) return { compute, gross: 0, power: 0, net: 0 };
+  const bonus = 1 + (s.inv.router ? 0.05 : 0) + (s.plans.dedicated ? 0.15 : 0);
+  const gross = Math.round(compute * bonus);
+  const power = Math.round((watts * 24 * 30 / 1000) * 0.8);
+  return { compute, gross, power, net: gross - power };
+}
+
+function lootPrice(s, id) { return s.lootPrices[id] ?? LOOT.find(l => l.id === id).base; }
+
+function netWorth(s) {
+  let n = s.balance + s.deposit - s.loan;
+  for (const a of s.owned) n += a.value;
+  for (const m of MARKET) n += (s.hold[m.sym]?.qty || 0) * s.prices[m.sym];
+  for (const g2 of GOODS) n += (s.inv[g2.id] || 0) * g2.price * (g2.resale || 0);
+  if (s.company) n += s.company.value;
+  return Math.round(n);
+}
+
+function fare(s, to) {
+  const rad = Math.PI / 180, [a, b] = here(s).at, [c, d] = CITIES[to].at;
+  const h = Math.sin((c - a) * rad / 2) ** 2 + Math.cos(a * rad) * Math.cos(c * rad) * Math.sin((d - b) * rad / 2) ** 2;
+  const base = Math.round((600 + 12742 * Math.asin(Math.sqrt(h)) * 0.42) / 10) * 10;
+  return hasVip(s, "lounge") ? Math.round(base * 0.6) : base;
+}
+function canEnter(s, id) {
+  const v = CITIES[id].visa;
+  return !v || !!s.visas[v] || !!s.permits[id];
+}
+
+function fresh() {
+  const prices = {}, history = {};
+  for (const m of MARKET) {
+    let p = m.base;
+    const h = [p];
+    for (let i = 0; i < 29; i++) { p = p / (1 + (Math.random() - 0.5) * m.vol * 2); h.unshift(p); }
+    prices[m.sym] = m.base; history[m.sym] = h;
+  }
+  return {
+    name: "大富豪", balance: 100000000, happiness: 70, health: 90, city: "hongkong", day: 0, exp: 0, social: 0, nextId: 1,
+    visas: {}, permits: {}, owned: [], cases: [],
+    inv: { phone: 1 }, plans: { sim: true }, vip: {},
+    prices, history, hold: {}, deposit: 0, loan: 0, company: null,
+    works: [], posts: [], followers: { x: 12, moments: 88, douyin: 0, kuaishou: 0, bili: 0 }, chats: {},
+    loot: { potion: 3, sword: 1 }, lootPrices: {}, coins: 500, scores: {},
+    guns: [], licenses: {}, trophies: [], islands: [], nation: null, fiction: false, cheat: false,
+    love: null, kids: 0, pets: [], degrees: [], donated: 0,
+    ai: [{ me: false, who: "超级AI", text: "老板好！我是超级 AI。直接用大白话下指令就行，例如：\n\"买10万比特币\"\"带我去东京\"\"发帖 今天心情不错\"" }],
+    news: ["第1天 · 你带着 1 亿元来到香港，富豪生活开始了。"],
+  };
+}
+
+function walkPrices(s, step) {
+  for (const m of MARKET) {
+    const shock = (Math.random() + Math.random() + Math.random() - 1.5) * 2 * m.vol * Math.sqrt(step);
+    let p = s.prices[m.sym] * Math.max(0.4, 1 + m.drift * step + shock);
+    p *= Math.pow(m.base / p, 0.004 * step);
+    s.prices[m.sym] = p;
+    s.history[m.sym] = [...s.history[m.sym], p].slice(-30);
+    if (s.hold[m.sym]?.qty && Math.abs(shock) > m.vol * 2.2 * Math.sqrt(step))
+      news(s, m.name + (shock > 0 ? "暴涨" : "暴跌") + "，幅度约 " + Math.round(Math.abs(shock) * 100) + "%");
+  }
+  for (const l of LOOT) {
+    const p = lootPrice(s, l.id) * (1 + (Math.random() - 0.5) * 0.12 * Math.sqrt(step));
+    s.lootPrices[l.id] = Math.max(l.base * 0.4, Math.min(l.base * 4, p));
+  }
+}
+
+function monthly(s) {
+  let delta = 0;
+  for (const a of s.owned) {
+    const drift = a.type === "house" ? 0.003 : a.type === "painting" || a.type === "antique" ? 0.006 : a.type === "watch" ? 0.002 : -0.008;
+    a.value = Math.max(a.price * 0.2, a.value * (1 + drift + (Math.random() - 0.5) * 0.02));
+    delta += a.value * (UPKEEP[a.type] || 0);
+  }
+  for (const p of PLANS) if (s.plans[p.id]) delta -= p.monthly;
+  if (s.plans.streaming) addHappy(s, 5);
+  if (s.plans.butler) { addHappy(s, 15); addHealth(s, 15); }
+  delta += serverIncome(s).net;
+  delta += s.deposit * 0.0018;
+  s.loan *= 1.004;
+  if (s.company) {
+    const c = s.company;
+    const profit = Math.round(c.value * (Math.random() * 0.09 - 0.025) + c.staff * (Math.random() * 16000 - 4000));
+    c.last = profit;
+    c.value = Math.max(0, c.value + profit * 3);
+    delta += c.listed ? profit * 0.4 : profit;
+  }
+  for (const w of s.works) {
+    if (w.kind !== "book" || !w.listed) continue;
+    const fans = Object.values(s.followers).reduce((a, b) => a + b, 0);
+    const heat = (w.quality / 100) ** 2 * (50 + Math.sqrt(fans) * 20) * (w.price > 80 ? 80 / w.price : 1);
+    const n = Math.round(heat * (0.5 + Math.random()));
+    const got = Math.round(n * w.price * 0.6);
+    w.sold += n; w.earned += got; delta += got;
+  }
+  if (s.nation) {
+    const income = s.nation.buildings.reduce((a, id) => a + (BUILDINGS.find(b => b.id === id)?.income || 0), 0);
+    delta += income * (1 + s.nation.recog.length * 0.1) + s.nation.pop * 800;
+    s.nation.pop += Math.round(s.nation.buildings.length * (2 + Math.random() * 8));
+  }
+  if (s.kids) delta -= s.kids * 15000;
+  delta -= s.pets.length * 2000;
+  s.balance += Math.round(delta);
+  if (s.balance < 0) { s.loan -= s.balance; s.balance = 0; news(s, "现金不足，缺口已自动记为银行贷款"); }
+}
+
+function pass(s, days) {
+  let left = Math.min(Math.max(0, Math.round(days)), 1500);
+  while (left > 0) {
+    const step = left > 90 ? 7 : 1;
+    const before = Math.floor(s.day / 30);
+    s.day += step; left -= step;
+    walkPrices(s, step);
+    if (Math.floor(s.day / 30) > before) monthly(s);
+  }
+}
+
+// ========== CASES ==========
+function planCase(c, s) {
+  const city = CITIES[c.city];
+  if (c.type === "visa") {
+    const [name, fee, days] = VISAS[c.item];
+    return { name, steps: [
+      { title: "准备护照、流水、在职证明", who: "自己 + 银行柜台", fee: 100, days: 3, risk: .15, snag: "docs" },
+      { title: "递交申请、录指纹", who: "签证中心窗口", fee, days: 2, risk: .15, snag: "docs" },
+      { title: c.item === "us" ? "领事面签" : "使领馆审核", who: c.item === "us" ? "签证官" : "审核官", fee: 0, days, risk: c.item === "us" ? .2 : .08, snag: "refused" },
+      { title: "领取护照签证", who: "快递/自取", fee: 30, days: 2, risk: 0, snag: "docs" },
+    ]};
+  }
+  if (c.type === "permit") {
+    return { name: city.name + "工作/居留许可", steps: [
+      { title: "投简历、面试拿聘书", who: "招聘顾问", fee: 0, days: 30, risk: .25, snag: "docs" },
+      { title: "雇主担保递交", who: "公司 HR", fee: 2000, days: 10, risk: .2, snag: "docs" },
+      { title: "移民部门审批", who: "移民局审批官", fee: 3000, days: c.city === "newyork" ? 180 : 40, risk: c.city === "newyork" ? .65 : .15, snag: "refused" },
+      { title: "体检、领取居留/工作证", who: "移民局窗口", fee: 800, days: 7, risk: 0, snag: "docs" },
+    ]};
+  }
+  if (c.type === "gun") {
+    return { name: city.name + "持枪许可", steps: GUN_CITIES[c.city].steps.map(([t, who, fee, days, risk]) => ({ title: t, who, fee, days, risk, snag: "docs" })) };
+  }
+  if (c.type === "island") {
+    const is = ISLANDS.find(i => i.id === c.item);
+    return { name: "购买" + is.name, steps: [
+      { title: "聘请岛屿经纪、实地考察", who: "私人岛屿经纪", fee: 200000, days: 20, risk: .1, snag: "seller" },
+      { title: "产权尽职调查", who: "当地律师", fee: 300000, days: 30, risk: .25, snag: "eligibility" },
+      { title: "外国投资与环评审批", who: "政府主管部门", fee: 100000, days: 90, risk: .25, snag: "docs" },
+      { title: "资金来源审查", who: "银行合规", fee: 5000, days: 10, risk: .2, snag: "funds" },
+      { title: "付款过户（取得土地产权，不等于主权）", who: "律师监管账户", fee: Math.round(is.price * 1.05), days: 7, risk: 0, snag: "docs" },
+    ]};
+  }
+  const i = TYPES.indexOf(c.type), [name, price] = city.goods[i];
+  const done = (who, rate = 0) => ({ title: "付清全款" + (rate ? "及税费佣金" : "") + "，交割", who, fee: Math.round(price * (1 + rate)), days: 3, risk: 0, snag: "docs" });
+  let steps;
+  if (c.type === "house") {
+    let [tax] = city.home;
+    const agent = city.home[1];
+    if (c.city === "london" && s.owned.some(a => a.type === "house")) tax += .05;
+    steps = [
+      { title: "核查购房资格", who: c.city === "shanghai" ? "房地产交易中心" : c.city === "sydney" ? "外国投资审批(FIRB)" : "过户律师", fee: c.city === "sydney" ? 70000 : 0, days: 7, risk: .15, snag: "eligibility" },
+      { title: "看房、议价、下意向", who: "持牌房产经纪", fee: 0, days: 14, risk: .25, snag: "seller" },
+      { title: "签约", who: c.city === "paris" || c.city === "rome" ? "公证人" : "签约律师", fee: 15000, days: 7, risk: .1, snag: "docs" },
+      { title: "资金来源与汇款审查", who: "银行合规", fee: 500, days: 10, risk: c.city === "shanghai" ? .15 : .4, snag: "funds" },
+      done("过户登记处", tax + agent),
+    ];
+  } else if (c.type === "car") {
+    steps = [
+      { title: "选车、试驾、订车", who: "4S 店销售", fee: 0, days: 5, risk: .1, snag: "seller" },
+      { title: "驾照换领与身份登记", who: "车管部门", fee: 500, days: 10, risk: .2, snag: "docs" },
+    ];
+    if (c.city === "shanghai") steps.push({ title: "沪牌拍卖（含牌费）", who: "拍卖中心", fee: 95000, days: 30, risk: .85, snag: "bid" });
+    if (c.city === "singapore") steps.push({ title: "竞投拥车证 COE（10 年）", who: "陆交局投标", fee: 620000, days: 14, risk: .35, snag: "bid" });
+    if (c.city === "tokyo") steps.push({ title: "办车库证明", who: "辖区警察署", fee: 200, days: 7, risk: .2, snag: "docs" });
+    steps.push(done("经销商财务", c.city === "hongkong" ? .6 : .1));
+  } else if (c.type === "watch") {
+    steps = [
+      { title: "到店登记选款", who: "专柜销售", fee: 0, days: 1, risk: .55, snag: "queue" },
+      { title: "验货付款，带走保卡", who: "专柜收银", fee: Math.round(price), days: 1, risk: 0, snag: "docs" },
+    ];
+  } else if (c.type === "painting" || c.type === "antique") {
+    steps = [
+      { title: "注册竞买、交手续费", who: "拍卖行客服", fee: 2000, days: 3, risk: .1, snag: "docs" },
+      { title: "预展看货与鉴定", who: "鉴定专家", fee: 3000, days: 7, risk: .35, snag: "fake" },
+      { title: "竞拍落槌", who: "拍卖官", fee: 0, days: 1, risk: .35, snag: "seller" },
+      ...(c.type === "antique" ? [{ title: "文物来源与出境许可", who: "文物主管部门", fee: 1000, days: 20, risk: .25, snag: "docs" }] : []),
+      done("拍卖行结算部", .25),
+    ];
+  } else {
+    const plane = c.type === "plane";
+    steps = [
+      { title: "聘请经纪、锁定标的", who: plane ? "公务机经纪" : "游艇经纪", fee: 50000, days: 14, risk: .15, snag: "seller" },
+      { title: plane ? "适航与记录检查" : "上排验船与试航", who: plane ? "适航工程师" : "验船师", fee: 80000, days: 14, risk: .35, snag: "survey" },
+      { title: plane ? "注册国籍、签托管运营" : "办船籍、租泊位", who: plane ? "航空管理局与托管公司" : "海事处与游艇会", fee: 100000, days: 30, risk: .25, snag: "docs" },
+      { title: "资金合规审查", who: "银行合规", fee: 2000, days: 10, risk: .3, snag: "funds" },
+      done("律师监管账户", .05),
+    ];
+  }
+  return { name, steps };
+}
+
+function blocked(c, s) {
+  if (c.type === "visa") return s.balance < VISAS[c.item][3] && c.i < 2 ? "流水不足：存款需达到 " + fmt(VISAS[c.item][3]) : "";
+  if (c.city !== s.city) return "需本人到场，请先前往" + CITIES[c.city].name;
+  if (c.type === "house" && c.city === "shanghai" && s.social < 12) return "上海社保仅 " + s.social + "/12 个月，先在上海工作";
+  if (c.type === "car" && c.city === "shanghai" && s.social < 36) return "非沪籍拍沪牌需连续社保 36 个月（现 " + s.social + "）";
+  if (c.type === "car" && !["shanghai", "hongkong", "sanya"].includes(c.city) && !s.permits[c.city]) return "游客无法上牌：先办好当地工作/居留许可";
+  if (c.type === "gun" && GUN_RESIDENT.includes(c.city) && !s.permits[c.city]) return "需要当地居留许可";
+  return "";
+}
+
+function openCase(s, type, item) {
+  const id = type === "visa" ? "visa:" + item : type === "island" ? "island:" + item : type + ":" + s.city;
+  if (type === "visa" && s.visas[item]) fail("你已经有这个签证了");
+  if (type === "permit" && s.permits[s.city]) fail("已经有当地许可了");
+  if (type === "gun" && s.licenses[s.city]) fail("已经有当地持枪许可了");
+  if (type === "island" && s.islands.includes(item)) fail("这座岛已经是你的了");
+  if (s.cases.some(c => c.id === id)) return id;
+  s.cases.push({ id, type, city: s.city, item, i: 0, lv: 0, stuck: "", asked: false });
+  return id;
+}
+
+function finishCase(s, c) {
+  const { name } = planCase(c, s);
+  if (c.type === "visa") s.visas[c.item] = true;
+  else if (c.type === "permit") s.permits[c.city] = true;
+  else if (c.type === "gun") s.licenses[c.city] = true;
+  else if (c.type === "island") s.islands.push(c.item);
+  else {
+    const price = CITIES[c.city].goods[TYPES.indexOf(c.type)][1];
+    s.owned.push({ id: s.nextId++, type: c.type, city: c.city, name, price, value: price });
+  }
+  s.cases = s.cases.filter(x => x !== c);
+  addHappy(s, ["visa", "permit", "gun"].includes(c.type) ? 8 : 20);
+  news(s, "🎉 办成了：" + name);
+  return "🎉 办成了：" + name;
+}
+
+function helperFor(c) { return SNAGS[c.stuck][1][c.lv]; }
+function advice(s, c) {
+  const [who, what, fee, days, rate] = helperFor(c);
+  c.asked = true;
+  return "【" + planCase(c, s).name + "】" + SNAGS[c.stuck][0] + "。\n👉 找：" + who + "\n怎么做：" + what + "\n费用 " + (fee ? fmt(fee) : "免费") + "，约 " + days + " 天，把握" + (rate >= .9 ? "很大" : rate >= .6 ? "较大" : "一般") + "。";
+}
+
+function caseFind(s, id) { return s.cases.find(c => c.id === id) ?? fail("这件事不存在了"); }
+const caseSpeed = (s, d) => hasVip(s, "black") ? Math.ceil(d / 2) : d;
+
+function stepCase(s, id) {
+  const c = caseFind(s, id);
+  if (c.stuck) fail("这一步卡住了，先解决问题");
+  const why = blocked(c, s);
+  if (why) fail(why);
+  const { steps } = planCase(c, s), step = steps[c.i];
+  pay(s, step.fee);
+  pass(s, caseSpeed(s, step.days));
+  const risk = hasVip(s, "black") ? step.risk / 2 : step.risk;
+  if (Math.random() < risk) { c.stuck = step.snag; c.lv = 0; c.asked = false; return "⚠️ " + SNAGS[step.snag][0]; }
+  c.i++;
+  return c.i >= steps.length ? finishCase(s, c) : "✅ " + step.title + " 完成";
+}
+
+function solveCase(s, id) {
+  const c = caseFind(s, id);
+  if (!c.stuck) fail("没有卡住");
+  const why = blocked(c, s);
+  if (why) fail(why);
+  const [who, , fee, days, rate] = helperFor(c);
+  pay(s, fee);
+  pass(s, caseSpeed(s, days));
+  if (Math.random() < rate) {
+    c.stuck = ""; c.i++;
+    return c.i >= planCase(c, s).steps.length ? finishCase(s, c) : "✅ 问题解决，进入下一步";
+  }
+  c.lv = Math.min(c.lv + 1, SNAGS[c.stuck][1].length - 1);
+  c.asked = false;
+  return "❌ " + who + "没能解决，换下一层帮手";
+}
+
+function autoCase(s, id) {
+  if (!hasVip(s, "aivip")) fail("一键办妥需要开通「超级 AI 尊享版」（VIP 页）");
+  for (let n = 0; n < 60; n++) {
+    const c = s.cases.find(x => x.id === id);
+    if (!c) return "🤖 已全部办妥！";
+    if (c.stuck) solveCase(s, id); else stepCase(s, id);
+  }
+  return "🤖 推进了很多步，还剩一点，再点一次";
+}
+
+// ========== SOCIAL ==========
+function comments(text, n) {
+  const hit = TOPICS.filter(([r]) => r.test(text)).flatMap(([, a]) => a);
+  const pool = [...hit, ...hit, ...GENERIC];
+  const out = [], used = new Set();
+  for (let i = 0; i < n * 3 && out.length < n; i++) {
+    const t = pick(pool);
+    if (!used.has(t)) { used.add(t); out.push({ who: pick(NICKS), text: t }); }
+  }
+  return out;
+}
+
+function publish(s, app, text) {
+  const feed = FEEDS.find(f => f.id === app) ?? fail("没有这个平台");
+  if (!online(s)) fail("没网啦！需要手机 + 流量套餐");
+  if (!text) fail("写点什么吧");
+  const today = s.posts.filter(p => p.day === s.day && p.app === app).length;
+  const fans = s.followers[app] || 0;
+  let mult = 1 / (1 + today);
+  if (app === "x" && hasVip(s, "xprem")) mult *= 3;
+  if ((app === "douyin" || app === "kuaishou") && hasVip(s, "douyin")) mult *= 3;
+  if (app === "bili" && hasVip(s, "bili")) mult *= 1.5;
+  if (feed.video) mult *= 1 + (s.inv.camera ? 0.2 : 0) + (s.inv.drone ? 0.1 : 0);
+  const viral = Math.random() < 0.06;
+  const views = Math.round((feed.video ? 800 + fans * 2.5 : 100 + fans * 1.2) * (0.3 + Math.random() * 1.7) * mult * (viral ? 40 : 1));
+  const likes = Math.round(views * (0.03 + Math.random() * 0.1));
+  let income = 0;
+  if (app === "douyin" || app === "kuaishou") income = Math.round(views * 0.012);
+  if (app === "bili") income = Math.round(views * 0.018);
+  if (app === "x" && fans > 5000) income = Math.round(views * 0.006);
+  if (app === "moments" && /卖|代购|链接|下单/.test(text)) income = Math.round(likes * 20 * (hasVip(s, "wxpro") ? 2 : 1));
+  const gain = app === "moments" ? rand(3) : Math.round(views * (viral ? 0.02 : 0.006));
+  s.followers[app] = fans + gain;
+  s.balance += income;
+  const post = { id: s.nextId++, app, text, day: s.day, likes, views, income, comments: comments(text, Math.min(8, 2 + Math.floor(Math.log10(views + 1)))) };
+  s.posts = [post, ...s.posts].slice(0, 60);
+  addHappy(s, today ? 0 : 3);
+  if (viral) news(s, "你在" + feed.name + "的内容爆火，播放/浏览 " + views.toLocaleString());
+  if (feed.video) pass(s, 1);
+  return (viral ? "🔥 爆了！" : "已发布") + " 浏览 " + views.toLocaleString() + " · 涨粉 " + gain + (income ? " · 收益 " + fmt(income) : "");
+}
+
+function replyPost(s, id, text) {
+  const p = s.posts.find(x => x.id === id) ?? fail("帖子不见了");
+  if (!online(s)) fail("没网啦");
+  if (!text) fail("写点什么吧");
+  p.comments.push({ who: "我", text });
+  const back = comments(text, 1)[0];
+  p.comments.push({ who: back.who, text: "回复 我：" + back.text });
+  p.comments = p.comments.slice(-24);
+  return "已回复";
+}
+
+function chatFn(s, id, text) {
+  const c = CONTACTS.find(x => x.id === id) ?? fail("找不到联系人");
+  if (!online(s)) fail("没网啦！需要手机 + 流量套餐");
+  if (!text) fail("写点什么吧");
+  const log = s.chats[id] || [];
+  log.push({ me: true, who: "我", text });
+  const r = [];
+  if (/借钱|借我|打钱|转账|没钱/.test(text)) r.push(c.id === "mom" ? "妈妈这里有点私房钱，省着花啊" : c.id === "tgcoin" ? "没钱？那更要投我这个项目了！" : "最近手头紧啊兄弟……");
+  else if (/你好|在吗|哈喽|hi|hello/i.test(text)) r.push(pick(["在呢在呢！", "你好呀～", "哟，稀客！"]));
+  else if (/吃/.test(text)) r.push(pick(["走，撸串去！", "我刚吃完，好撑", "你请客我就去"]));
+  else if (/游戏|上号|开黑/.test(text)) r.push(pick(["上号！", "等我五分钟", "今晚通宵？"]));
+  else if (/股|币|投资|基金/.test(text)) r.push(c.id === "tgcoin" ? "现在不上车就晚了！！" : pick(["投资有风险，别全押", "我上次亏惨了", "分散一点比较稳"]));
+  else if (/买|房|车|岛/.test(text)) r.push(pick(["这么豪？！", "看好合同再签", "记得请我去玩"]));
+  else if (/爱|想你|喜欢/.test(text)) r.push(c.id === "mom" ? "妈妈也想你❤️" : pick(["哎呀😳", "突然这么肉麻", "嘿嘿"]));
+  else if (/？|\?|吗|怎么/.test(text)) r.push(pick(["我想想……应该可以", "这个你问超级AI最快", "看情况吧"]));
+  else r.push(pick(["嗯嗯", "原来如此", "哈哈真的啊", "然后呢？", "\"" + text.slice(0, 12) + "\"？展开说说"]));
+  r.push(pick(c.tail));
+  if (hasVip(s, "qqsvip") && c.app === "qq") r.push("哇你超级会员，大佬！");
+  for (const t of r.slice(0, c.style === "群" ? 3 : 2)) log.push({ me: false, who: c.style === "群" ? pick(["二舅", "表姐", "三姨", "堂哥"]) : c.name, text: t });
+  s.chats[id] = log.slice(-40);
+  addHappy(s, c.id === "mom" ? 2 : 1);
+  return "";
+}
+
+function redPacket(s, id, amount) {
+  const c = CONTACTS.find(x => x.id === id) ?? fail("找不到联系人");
+  if (!online(s)) fail("没网啦");
+  if (!(amount >= 1 && amount <= 1e7)) fail("金额需在 1 到 1000 万");
+  pay(s, amount);
+  const log = s.chats[id] || [];
+  log.push({ me: true, who: "我", text: "🧧 红包 " + fmt(amount) });
+  if (c.id === "tgcoin") { log.push({ me: false, who: c.name, text: "收到！（然后他把你拉黑了）" }); news(s, "被\"币圈神秘人\"骗走 " + fmt(amount)); }
+  else log.push({ me: false, who: c.name, text: pick(["谢谢老板！！🎉", "太客气了吧！", "老板大气！"]) });
+  s.chats[id] = log.slice(-40);
+  addHappy(s, clamp(Math.log10(amount) * 1.5, 1, 8));
+  return "红包已发出";
+}
+
+// ========== AI ==========
+const CN = { 一: 1, 两: 2, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 };
+function amountOf(q) {
+  const m = q.match(/(\d+(?:\.\d+)?)\s*(亿|万|千|k|w)?/i) || q.match(/([一两二三四五六七八九十])\s*(亿|万|千)/);
+  if (!m) return null;
+  const base = CN[m[1]] ?? Number(m[1]);
+  const u = (m[2] || "").toLowerCase();
+  return base * (u === "亿" ? 1e8 : u === "万" || u === "w" ? 1e4 : u === "千" || u === "k" ? 1e3 : 1);
+}
+const STOCK_ALIAS = { 比特币: "BTC", btc: "BTC", 大饼: "BTC", 以太: "ETH", eth: "ETH", sol: "SOL", 狗狗: "DOGE", 苹果: "AAPL", 英伟达: "NVDA", 特斯拉: "TSLA", 腾讯: "700", 茅台: "600519", 比亚迪: "BYD", 标普: "SPY", 黄金: "GOLD" };
+const GOOD_ALIAS = [[/超算|集群/, "cluster"], [/机柜/, "rack"], [/(8|八).*(卡|gpu)|AI服务器/i, "gpu8"], [/gpu|显卡/i, "gpu4"], [/服务器/, "tower"], [/游戏电脑|主机|电脑/, "gamingpc"], [/手机/, "phone"], [/奶茶/, "milktea"], [/买菜|生鲜|吃的/, "groceries"], [/超跑|跑车/, "supercar"]];
+
+function adviseAI(s) {
+  const tips = [];
+  const stuck = s.cases.find(c => c.stuck);
+  if (stuck) tips.push("有办事卡住了 → 对我说\"解决卡住\"。");
+  else if (s.cases.length) tips.push("有事项在办理中 → 对我说\"继续办理\"。");
+  if (s.health < 50) tips.push("健康偏低 → \"看病\"或\"休息\"。");
+  if (s.happiness < 40) tips.push("心情一般 → 去\"玩乐\"页，或找朋友聊天。");
+  if (s.balance > 20000000 && !Object.keys(s.hold).length) tips.push("现金很多没理财 → \"买100万标普\"。");
+  if (!s.owned.length) tips.push("还没有资产 → 先买套房收租。");
+  if (!serverIncome(s).compute) tips.push("想要被动收入 → 开宽带 + 买服务器。");
+  else if (!s.plans.fiber && !s.plans.dedicated) tips.push("服务器没联网，开通光纤宽带才有收益！");
+  if (!s.company) tips.push("可以注册公司，做大后上市。");
+  if (!s.islands.length) tips.push("终极目标：买私人岛屿，建立自己的微型国家。");
+  return tips.slice(0, 4).map((t, i) => (i + 1) + ". " + t).join("\n") || "你已经很圆满了，去狩猎、写书、逛逛世界吧。";
+}
+
+function handleAI(s, q, run) {
+  const amt = amountOf(q);
+  if (/红包找关系|行贿|贿赂|走后门|塞钱|洗钱|偷税|走私/.test(q))
+    return "这个我不帮：行贿、洗钱、走私在游戏规则里都走不通。";
+  if (/发帖|发推|发个|发条|发朋友圈|发抖音/.test(q)) {
+    const app = /抖音/.test(q) ? "douyin" : /快手/.test(q) ? "kuaishou" : /b站|哔哩/i.test(q) ? "bili" : /朋友圈/.test(q) ? "moments" : "x";
+    const text = q.replace(/^.*?(发帖|发推|发个帖子|发个|发条|发朋友圈|发抖音)[:：\s]*/, "").trim();
+    return text ? run(s, "post", { app, text }).msg : "内容是什么？例如\"发帖 今天心情不错\"。";
+  }
+  const asking = /怎么|如何|能不能|可不可以|吗[?？]?$/.test(q);
+  if (asking && /房/.test(q)) return here(s).name + "购房提示：" + here(s).home[2] + "。\n想办的话直接说\"买房\"。";
+  if (asking && !/卡|解决|做什么|赚钱|枪|猎|建国|岛|国家|书|画|能/.test(q)) return "想让我办事就直接下指令。\n现在的建议：\n" + adviseAI(s);
+  if (/解决|卡住|卡了/.test(q)) {
+    const c = s.cases.find(x => x.stuck);
+    if (!c) return "目前没有卡住的事。";
+    if (hasVip(s, "aivip")) return run(s, "auto", { id: c.id }).msg;
+    return run(s, "ask", { id: c.id }).msg + "\n\n对我说\"继续办理\"，我就按这个方案替你跑腿。";
+  }
+  if (/继续办|办理|一键|办妥/.test(q)) {
+    const c = s.cases[0];
+    if (!c) return "现在没有待办事项。想办什么？比如\"办美国签证\"。";
+    if (hasVip(s, "aivip")) return run(s, "auto", { id: c.id }).msg;
+    return run(s, c.stuck ? "solve" : "step", { id: c.id }).msg;
+  }
+  if (/签证|办.*签/.test(q)) {
+    const map = [[/日本/, "jp"], [/英/, "uk"], [/申根|法|意|瑞士|捷克|欧/, "eu"], [/美/, "us"], [/澳/, "au"], [/新西兰/, "nz"], [/纳米比亚|非洲/, "na"]];
+    const v = map.find(([r]) => r.test(q))?.[1];
+    if (v) return run(s, "visa", { item: v }).msg;
+    return "要办哪国签证？日本 / 英国 / 申根 / 美国 / 澳洲 / 新西兰 / 纳米比亚。";
+  }
+  const city = Object.entries(CITIES).find(([, c]) => q.includes(c.name) || q.includes(c.name.replace("新西兰", "")));
+  if (city && !asking && /去|飞|到/.test(q)) {
+    const [id, c] = city;
+    if (!canEnter(s, id)) { run(s, "visa", { item: c.visa }); return "去" + c.name + "要先办" + VISAS[c.visa][0] + "，已替你立案。"; }
+    return run(s, "travel", { city: id }).msg + "，机票 " + fmt(fare(s, id));
+  }
+  const sym = /手机|电脑|平板/.test(q) ? undefined : Object.entries(STOCK_ALIAS).find(([k]) => q.toLowerCase().includes(k))?.[1] ?? MARKET.find(m => q.toUpperCase().includes(m.sym) && m.sym !== "700")?.sym;
+  if (sym && /卖|抛|清仓/.test(q)) return run(s, "sellStock", { sym, pct: /一半|半仓/.test(q) ? 50 : 100 }).msg;
+  if (sym && /买|投|梭哈|加仓/.test(q)) {
+    const a = /梭哈|全部|all/i.test(q) ? s.balance : amt;
+    if (!a) return "买多少钱的？例如\"买10万比特币\"。";
+    return run(s, "buyStock", { sym, amount: a }).msg;
+  }
+  if (sym) { const m = MARKET.find(x => x.sym === sym); return m.name + " 模拟价 " + fmt(s.prices[sym]) + "，你持有市值 " + fmt((s.hold[sym]?.qty || 0) * s.prices[sym]); }
+  if (/宽带|光纤|开网|联网/.test(q) && /开|装|办/.test(q)) return s.plans.fiber ? "宽带已经开着了。" : run(s, "plan", { id: "fiber" }).msg;
+  if (/买|来个|来一|购置/.test(q)) {
+    const id = GOOD_ALIAS.find(([r]) => r.test(q))?.[1] ?? GOODS.find(g => q.includes(g.name))?.id;
+    if (id) return run(s, "buyGood", { id, qty: 1 }).msg;
+    const asset = [[/房/, "house"], [/车/, "car"], [/表/, "watch"], [/画/, "painting"], [/古董/, "antique"], [/飞机|公务机/, "plane"], [/游艇|船/, "yacht"]];
+    const t = asset.find(([r]) => r.test(q))?.[1];
+    if (t) return run(s, "buyAsset", { type: t }).msg + "。对我说\"继续办理\"。";
+    return "想买什么？可以说\"买服务器 / 买手机 / 买房 / 买10万黄金\"。";
+  }
+  if (/看病|医院|生病/.test(q)) return run(s, "hospital").msg;
+  if (/休息|睡/.test(q)) return run(s, "rest").msg;
+  if (/存/.test(q) && amt) return run(s, "bank", { op: "deposit", amount: amt }).msg;
+  if (/贷|借/.test(q) && amt) return run(s, "bank", { op: "borrow", amount: amt }).msg;
+  if (/身家|资产|多少钱|余额|财务/.test(q)) {
+    const inv = serverIncome(s);
+    return "现金 " + fmt(s.balance) + "\n存款 " + fmt(s.deposit) + " / 贷款 " + fmt(s.loan) + "\n身家 " + fmt(netWorth(s)) + "\n固定资产 " + s.owned.length + " 件\n服务器月净收益 " + fmt(inv.net);
+  }
+  if (/做什么|干嘛|建议|攻略|怎么玩|下一步|赚钱/.test(q)) return "根据你现在的情况：\n" + adviseAI(s);
+  if (/枪|狩猎|打猎/.test(q)) return "合法路线：到休斯敦/阿拉斯加/皇后镇 → 户外页申请 → 购枪/狩猎。";
+  if (/建国|国家|领土|岛/.test(q)) return "现实路线：买私人岛屿 → 可自称微型国家。想继续外交剧情，到\"建国\"页打开\"架空模式\"。";
+  if (/书|画|创作/.test(q)) return "到\"创作\"页：写书上架后每月有版税；画作原件可挂拍卖。";
+  if (/你是谁|你能|帮助|help/i.test(q)) return "我能直接替你：出行、办签证、买卖股票和币、购物、发帖、存贷款、开通会员、解决办事卡点。直接说人话就行。";
+  const calc = q.replace(/[=＝？?\s]/g, "").replace(/[×x]/g, "*").replace(/÷/g, "/");
+  const cm = calc.match(/^(\d+(?:\.\d+)?)([+\-*/])(\d+(?:\.\d+)?)$/);
+  if (cm) { const a = Number(cm[1]), b = Number(cm[3]); return "= " + (cm[2] === "+" ? a + b : cm[2] === "-" ? a - b : cm[2] === "*" ? a * b : a / b); }
+  return "这个问题超出了游戏世界。\n不过结合你的情况：\n" + adviseAI(s);
+}
+
+function askAI(s, q, run) {
+  let answer;
+  const backup = structuredClone(s);
+  try { answer = handleAI(s, q, run); }
+  catch (e) {
+    if (!(e instanceof Fail)) throw e;
+    Object.assign(s, backup);
+    answer = "办不了：" + e.message;
+  }
+  s.ai = [...s.ai, { me: true, who: "我", text: q }, { me: false, who: "超级AI", text: answer }].slice(-40);
+  return { msg: "" };
+}
+
+// ========== ACTIONS ==========
+const draw = () => ({ suit: SUITS[rand(4)], rank: RANKS[rand(13)] });
+const point = (c) => c.reduce((s, x) => s + (x.rank === "A" ? 1 : Number(x.rank) % 10 || 0), 0) % 10;
+function bankerDraws(b, t) {
+  if (t === null) return b <= 5;
+  if (b <= 2) return true;
+  if (b === 3) return t !== 8;
+  if (b === 4) return t >= 2 && t <= 7;
+  if (b === 5) return t >= 4 && t <= 7;
+  return b === 6 && (t === 6 || t === 7);
+}
+function baccaratRound() {
+  const player = [draw(), draw()], banker = [draw(), draw()];
+  if (point(player) < 8 && point(banker) < 8) {
+    let third = null;
+    if (point(player) <= 5) { player.push(draw()); third = point([player[2]]); }
+    if (bankerDraws(point(banker), third)) banker.push(draw());
+  }
+  const p = point(player), b = point(banker);
+  return { player, banker, p, b, winner: p > b ? "player" : b > p ? "banker" : "tie" };
+}
+
+function inCity(s, ids) { if (!ids.includes(s.city)) fail("这里不行。可以去：" + ids.map(i => CITIES[i].name).join("、")); }
+function nationFn(s) { return s.nation ?? fail("你还没有建国"); }
+
+function runAction(s, type, args = {}) {
+  const str = (k, max = 200) => typeof args[k] === "string" ? args[k].trim().slice(0, max) : "";
+  const num = (k) => { const v = Number(args[k]); return Number.isFinite(v) ? v : fail("请输入有效数字"); };
+  const int = (k, lo = 1, hi = 1e6) => { const v = Math.floor(num(k)); return v >= lo && v <= hi ? v : fail("数量需在 " + lo + "–" + hi); };
+  const money = (k = "amount") => { const v = num(k); return v > 0 && v <= 1e15 ? v : fail("金额需大于 0"); };
+  const find = (list, id) => list.find(x => x.id === id) ?? fail("找不到这个项目");
+
+  const handlers = {
+    travel() {
+      const id = str("city");
+      if (!Object.hasOwn(CITIES, id)) fail("没有这个地方");
+      if (id === s.city) fail("你已经在这里了");
+      if (!canEnter(s, id)) fail("需要先办" + VISAS[CITIES[id].visa][0]);
+      pay(s, fare(s, id));
+      s.city = id; addHappy(s, 5); pass(s, 1);
+      return "✈️ 已抵达" + CITIES[id].name;
+    },
+    visa() { const v = str("item"); if (!Object.hasOwn(VISAS, v)) fail("没有这种签证"); openCase(s, "visa", v); return "已立案，去"办事"里推进"; },
+    permit() { openCase(s, "permit", "permit"); return "已立案，去"办事"里推进"; },
+    gunLicense() { inCity(s, Object.keys(GUN_CITIES)); openCase(s, "gun", "gun"); return "持枪许可申请已立案"; },
+    buyIsland() { const i = find(ISLANDS, str("id")); openCase(s, "island", i.id); return "购岛流程已立案"; },
+    buyAsset() { const type = str("type"); if (!TYPES.includes(type)) fail("没有这类资产"); openCase(s, type, type); return "已立案，去"办事"里推进"; },
+    step() { return stepCase(s, str("id")); },
+    solve() { return solveCase(s, str("id")); },
+    auto() { return autoCase(s, str("id")); },
+    ask() { const c = s.cases.find(x => x.id === str("id") && x.stuck) ?? fail("没有卡住的事"); return advice(s, c); },
+    drop() { s.cases = s.cases.filter(c => c.id !== str("id")); return "已放弃"; },
+    help() { if (netWorth(s) >= 3000) fail("你还没穷到要向家里伸手"); s.balance += 5000; addHappy(s, -10); return "家里转来了 ¥5,000"; },
+    food() { const f = here(s).food[int("i", 0, 10)] ?? fail("没有这道菜"); pay(s, f[1]); addHappy(s, f[2]); addHealth(s, 2); return f[0] + "，快乐 +" + f[2]; },
+    act() { const f = here(s).act[int("i", 0, 10)] ?? fail("没有这个活动"); pay(s, f[1]); addHappy(s, f[2]); pass(s, 1); return f[0] + "，快乐 +" + f[2]; },
+    play() {
+      const [name, price, joy, rate, prize] = here(s).play;
+      pay(s, price); addHappy(s, joy);
+      if (Math.random() < rate) { s.balance += prize; return "🎊 中了 " + fmt(prize) + "！"; }
+      return !rate ? name + "，许了个愿 ✨" : name + "：没中";
+    },
+    rest() { addHealth(s, 8); addHappy(s, 3); pass(s, 1); return "好好睡了一天 😴"; },
+    wait() { const d = int("days", 1, 365); pass(s, d); return "过了 " + d + " 天"; },
+    job() {
+      const c = here(s), job = c.jobs[int("i", 0, 10)] ?? fail("没有这个职位");
+      const want = int("months", 1, 12);
+      if (!["shanghai", "sanya"].includes(s.city) && !s.permits[s.city]) fail("游客身份不能打工");
+      if (s.exp < job[2]) fail("需要 " + job[2] + " 个月经验");
+      if (s.happiness < 10 || s.health < 10) fail("太累了，先休息恢复一下");
+      let m = 0, got = 0;
+      while (m < want && s.happiness >= 3 && s.health >= 3) {
+        const net = Math.round(job[1] * (1 - c.tax) - c.live);
+        s.balance = Math.max(0, s.balance + net); got += net;
+        s.exp++; if (s.city === "shanghai") s.social++;
+        addHappy(s, -3); addHealth(s, -2); pass(s, 30); m++;
+      }
+      return "当了 " + m + " 个月" + job[0] + "，结余 " + fmt(got);
+    },
+    buyGood() {
+      const g2 = find(GOODS, str("id")), q = int("qty", 1, 1000);
+      pay(s, g2.price * q);
+      if (g2.consume) { addHappy(s, (g2.joy || 0) * Math.min(q, 3)); addHealth(s, (g2.health || 0) * Math.min(q, 3)); return "已享用 " + g2.name + (q > 1 ? " ×" + q : ""); }
+      if (!s.inv[g2.id]) { addHappy(s, g2.joy || 0); addHealth(s, g2.health || 0); }
+      s.inv[g2.id] = (s.inv[g2.id] || 0) + q;
+      return "🛒 买到 " + g2.name + " ×" + q;
+    },
+    sellGood() {
+      const g2 = find(GOODS, str("id")), q = int("qty", 1, 100000);
+      if ((s.inv[g2.id] || 0) < q) fail("库存不足");
+      if (!g2.resale) fail("这个不能转卖");
+      const got = Math.round(g2.price * g2.resale * q);
+      s.inv[g2.id] -= q; if (!s.inv[g2.id]) delete s.inv[g2.id];
+      s.balance += got;
+      return "二手卖出 " + g2.name + " ×" + q + "，到账 " + fmt(got);
+    },
+    sellAsset() {
+      const asset = s.owned.find(x => x.id === num("id")) ?? fail("你没有这项资产");
+      const rate = asset.type === "house" ? 0.05 : asset.type === "painting" || asset.type === "antique" ? 0.15 : 0.08;
+      const got = Math.round(asset.value * (1 - rate));
+      const days = asset.type === "house" ? 60 : 14;
+      s.owned = s.owned.filter(x => x !== asset);
+      pass(s, days); s.balance += got;
+      news(s, "出售 " + asset.name + "，到账 " + fmt(got));
+      return days + " 天成交，到账 " + fmt(got);
+    },
+    plan() {
+      const p = find(PLANS, str("id"));
+      if (s.plans[p.id]) { delete s.plans[p.id]; return "已退订 " + p.name; }
+      pay(s, p.monthly); s.plans[p.id] = true;
+      return "已开通 " + p.name;
+    },
+    vip() {
+      const v = find(VIPS, str("id"));
+      pay(s, v.price);
+      s.vip[v.id] = Math.max(s.day, s.vip[v.id] ?? 0) + v.days;
+      addHappy(s, 5);
+      return "👑 已开通 " + v.name;
+    },
+    buyStock() {
+      const sym = str("sym"), m = MARKET.find(x => x.sym === sym) ?? fail("没有这个标的");
+      const amt = money();
+      pay(s, amt);
+      const qty = amt * 0.999 / s.prices[sym];
+      const h = s.hold[sym] || { qty: 0, cost: 0 };
+      s.hold[sym] = { qty: h.qty + qty, cost: h.cost + amt };
+      return "📈 买入 " + m.name + " " + fmt(amt);
+    },
+    sellStock() {
+      const sym = str("sym"), m = MARKET.find(x => x.sym === sym) ?? fail("没有这个标的");
+      const h = s.hold[sym];
+      if (!h?.qty) fail("没有持有" + m.name);
+      const pct = Math.min(100, Math.max(1, num("pct"))) / 100;
+      const got = h.qty * pct * s.prices[sym] * 0.999, cost = h.cost * pct;
+      s.balance += got;
+      if (pct >= 1) delete s.hold[sym]; else s.hold[sym] = { qty: h.qty * (1 - pct), cost: h.cost - cost };
+      return "📉 卖出 " + m.name + "，到账 " + fmt(got);
+    },
+    bank() {
+      const op = str("op"), amt = money();
+      if (op === "deposit") { pay(s, amt); s.deposit += amt; return "已存入 " + fmt(amt); }
+      if (op === "withdraw") { if (amt > s.deposit) fail("存款不足"); s.deposit -= amt; s.balance += amt; return "已取出 " + fmt(amt); }
+      if (op === "borrow") { const limit = Math.max(0, netWorth(s) * 0.5 - s.loan); if (amt > limit) fail("授信额度不足"); s.loan += amt; s.balance += amt; return "贷款到账 " + fmt(amt); }
+      if (op === "repay") { const x = Math.min(amt, s.loan); pay(s, x); s.loan -= x; if (s.loan < 1) s.loan = 0; return "已还款 " + fmt(x); }
+      return fail("未知操作");
+    },
+    found() {
+      if (s.company) fail("你已经有公司了");
+      const name = str("name", 20) || fail("起个公司名");
+      const capital = money("capital");
+      if (capital < 100000) fail("注册资本至少 10 万");
+      pay(s, capital + 5000); pass(s, 14);
+      s.company = { name, industry: str("industry", 10) || "科技", staff: 3, value: capital, listed: false, last: 0 };
+      return "🏢 " + name + " 注册成立";
+    },
+    hire() { const c = s.company ?? fail("先注册公司"); const n = int("n", -10000, 10000); if (n > 0) pay(s, n * 10000); c.staff = Math.max(0, c.staff + n); return n > 0 ? "招聘 " + n + " 人" : "优化 " + (-n) + " 人"; },
+    fund() { const c = s.company ?? fail("先注册公司"); const amt = money(); pay(s, amt); c.value += amt; return "向公司增资 " + fmt(amt); },
+    ipo() {
+      const c = s.company ?? fail("先注册公司");
+      if (c.listed) fail("已经上市了");
+      if (c.value < 50000000 || c.staff < 50) fail("上市门槛：估值 ≥5000 万且员工 ≥50");
+      pay(s, 8000000); pass(s, 365);
+      const raise = Math.round(c.value * 0.6);
+      c.listed = true; c.value *= 2.2; s.balance += raise;
+      news(s, "🔔 " + c.name + " 敲钟上市");
+      return "🔔 上市成功！套现 " + fmt(raise);
+    },
+    sellCompany() { const c = s.company ?? fail("你没有公司"); const got = Math.round(c.value * (c.listed ? 0.4 : 0.85)); s.balance += got; s.company = null; pass(s, 30); return "公司已出售，到账 " + fmt(got); },
+    create() {
+      const kind = str("kind") === "art" ? "art" : "book";
+      const title = str("title", 30) || fail("起个名字");
+      const content = kind === "art" ? (typeof args.content === "string" ? args.content : "") : str("content", 3000);
+      if (kind === "book" && content.length < 20) fail("内容太短啦，至少写 20 个字");
+      if (s.works.length >= 24) fail("作品柜满了");
+      const genre = GENRES.includes(str("genre")) ? str("genre") : GENRES[0];
+      const variety = kind === "book" ? new Set(content).size / 6 : 5;
+      const quality = clamp(25 + variety + Math.sqrt(content.length) * (kind === "book" ? 0.8 : 0.05) + rand(25) + (kind === "art" && s.inv.artkit ? 10 : 0), 5, 100);
+      const price = Math.max(1, Math.min(1e8, num("price") || (kind === "book" ? 39 : 3000)));
+      const w = { id: s.nextId++, kind, title, genre: kind === "art" ? "画作" : genre, content, price, listed: false, sold: 0, earned: 0, quality };
+      s.works.unshift(w);
+      pass(s, kind === "book" ? 30 : 3); addHappy(s, 6);
+      return (kind === "book" ? "📖" : "🎨") + " 《" + title + "》完成，评分 " + quality;
+    },
+    listWork() {
+      const w = s.works.find(x => x.id === num("id")) ?? fail("作品不存在");
+      if (w.kind === "art") {
+        if (w.sold) fail("原作已经卖出");
+        const fans = Object.values(s.followers).reduce((x, y) => x + y, 0);
+        const fair = (w.quality ** 2) * (0.3 + Math.log10(fans + 10) / 4);
+        const chance = Math.max(0.05, Math.min(0.9, fair / w.price));
+        pass(s, 7);
+        if (Math.random() > chance) return "展出一周没人出价，可以降价或先涨粉";
+        const got = Math.round(w.price * 0.88);
+        w.sold = 1; w.earned = got; s.balance += got;
+        news(s, "画作《" + w.title + "》成交");
+        return "🖼️ 成交！到账 " + fmt(got);
+      }
+      w.listed = !w.listed;
+      return w.listed ? "已上架" : "已下架";
+    },
+    deleteWork() { s.works = s.works.filter(x => x.id !== num("id")); return "已删除"; },
+    post() { return publish(s, str("app"), str("text", 280)); },
+    reply() { return replyPost(s, num("id"), str("text", 140)); },
+    chat() { return chatFn(s, str("contact"), str("text", 200)); },
+    redPacket() { return redPacket(s, str("contact"), money()); },
+    score() {
+      const game = str("game");
+      if (!["snake", "2048", "mines", "memory"].includes(game)) fail("未知游戏");
+      if (!hasPC(s)) fail("你需要一台电脑");
+      const score = int("score", 0, 1000000);
+      const norm = game === "snake" ? score * 10 : game === "2048" ? score / 10 : game === "mines" ? score * 300 : score * 20;
+      const coins = Math.min(3000, Math.round(norm)) * (hasVip(s, "gamevip") ? 2 : 1);
+      s.coins += coins;
+      s.scores[game] = Math.max(s.scores[game] || 0, score);
+      addHappy(s, coins ? 4 : 1);
+      let drop = "";
+      if (coins >= 50 && Math.random() < 0.5) {
+        const l = LOOT[Math.random() < 0.6 ? rand(2) : Math.random() < 0.8 ? 2 + rand(2) : 4];
+        s.loot[l.id] = (s.loot[l.id] || 0) + 1; drop = "，掉落 " + l.icon + l.name;
+      }
+      return "🎮 获得 " + coins + " 游戏币" + drop;
+    },
+    lootBuy() { const l = find(LOOT, str("id")), cost = Math.round(lootPrice(s, l.id)); if (s.coins < cost) fail("游戏币不足"); s.coins -= cost; s.loot[l.id] = (s.loot[l.id] || 0) + 1; return "买到 " + l.icon + l.name; },
+    lootSell() { const l = find(LOOT, str("id")); if (!s.loot[l.id]) fail("背包里没有"); const got = Math.round(lootPrice(s, l.id) * 0.95); s.loot[l.id]--; s.coins += got; return "卖出 " + l.name + "，+" + got + " 游戏币"; },
+    lootBox() {
+      if (s.coins < 800) fail("开箱需要 800 游戏币");
+      s.coins -= 800;
+      const r = Math.random();
+      const l = LOOT[r < 0.3 ? 0 : r < 0.6 ? 1 : r < 0.8 ? 2 : r < 0.92 ? 3 : r < 0.975 ? 4 : r < 0.996 ? 5 : 6];
+      s.loot[l.id] = (s.loot[l.id] || 0) + 1;
+      return "📦 开出 [" + l.rarity + "] " + l.icon + l.name;
+    },
+    coins() { const amt = Math.floor(money()); if (str("op") === "buy") { pay(s, amt); s.coins += amt; return "充值 " + amt + " 游戏币"; } if (amt > s.coins) fail("游戏币不足"); s.coins -= amt; s.balance += Math.floor(amt * 0.9); return "提现 " + fmt(Math.floor(amt * 0.9)); },
+    gunBuy() {
+      const g2 = find(GUNS, str("id"));
+      inCity(s, Object.keys(GUN_CITIES));
+      if (!s.licenses[s.city]) fail("先办当地持枪许可");
+      if (g2.handgun && !s.permits[s.city]) fail("手枪仅限当地居民");
+      if (s.guns.includes(s.city + ":" + g2.id)) fail("已经有一支了");
+      pay(s, g2.price); s.guns.push(s.city + ":" + g2.id);
+      return "已购入" + g2.name;
+    },
+    gunSell() {
+      const key = str("key");
+      if (!s.guns.includes(key)) fail("没有这支");
+      const [city, id] = key.split(":");
+      if (city !== s.city) fail("需到" + CITIES[city].name + "转让");
+      const got = Math.round(find(GUNS, id).price * 0.65);
+      s.guns = s.guns.filter(k => k !== key); s.balance += got;
+      return "合法转让，到账 " + fmt(got);
+    },
+    range() { inCity(s, [...Object.keys(GUN_CITIES), "windhoek"]); pay(s, 600); addHappy(s, 10); pass(s, 1); return "🎯 靶场打了 20 发"; },
+    hunt() {
+      const h = HUNTS[s.city]?.find(x => x.id === str("id")) ?? fail("这里没有这种狩猎");
+      const own = s.guns.some(k => k.startsWith(s.city + ":")) && s.licenses[s.city];
+      pay(s, h.fee + (own ? 0 : 3000));
+      pass(s, 4); addHappy(s, 12); addHealth(s, 3);
+      if (Math.random() > h.rate + (s.inv.camping ? 0.08 : 0)) return "🌲 这次空手而归";
+      const t = h.name + "纪念@" + Math.round(h.loot * (0.4 + Math.random() * 0.5));
+      s.trophies.push(t); s.trophies = s.trophies.slice(-30);
+      return "🦌 狩猎成功！";
+    },
+    fish() {
+      inCity(s, ["sanya", "anchorage", "queenstown", "windhoek", "sydney", "hongkong", "tokyo", "dubai"]);
+      if (!s.inv.fishing) fail("先买海钓装备");
+      pay(s, 500); pass(s, 1); addHappy(s, 9);
+      const catchName = pick(["石斑鱼", "金枪鱼", "三文鱼", "旗鱼(拍照放生)", "一只旧靴子"]);
+      if (catchName.includes("靴") || catchName.includes("放生")) return "🎣 钓到" + catchName;
+      const v = 200 + rand(catchName === "金枪鱼" ? 20000 : 1500);
+      s.trophies.push(catchName + "@" + v);
+      return "🎣 钓到" + catchName;
+    },
+    sellTrophy() { const i = int("i", 0, 100), t = s.trophies[i] ?? fail("没有这件"); const v = Number(t.split("@")[1]); s.trophies.splice(i, 1); s.balance += v; return "卖出，到账 " + fmt(v); },
+    found_nation() {
+      if (s.nation) fail("你已经建国了");
+      const island = str("island");
+      if (!s.islands.includes(island)) fail("建国前先要有一块自己的土地");
+      const name = str("name", 20) || fail("给国家起名");
+      pay(s, 2000000); pass(s, 30);
+      s.nation = { name, flag: str("flag", 4) || "🏴", gov: str("gov", 10) || "共和制", island, buildings: [], pop: 5, recog: [], un: false };
+      news(s, "你宣布「" + name + "」成立");
+      return s.nation.flag + " " + name + " 宣告成立！";
+    },
+    build() { const n = nationFn(s), b = find(BUILDINGS, str("id")); if (n.buildings.includes(b.id)) fail("已经建好了"); pay(s, b.cost); pass(s, 180); n.buildings.push(b.id); n.pop += b.pop; return "🏗️ " + b.name + "建成"; },
+    diplomacy() { const n = nationFn(s), ally = str("ally"); if (!ALLIES.includes(ally)) fail("没有这个国家"); if (n.recog.includes(ally)) fail("已经建交"); if (!s.fiction) fail("现实规则：没有政府会承认。可开启\"架空模式\""); pay(s, 5000000); pass(s, 60); if (Math.random() > 0.35 + n.buildings.length * 0.08) return ally + "暂时婉拒了"; n.recog.push(ally); return "🤝 与" + ally + "建交！"; },
+    joinUN() {
+      const n = nationFn(s);
+      if (!s.fiction) fail("现实中需安理会推荐。仅靠买岛自立几乎不可能。");
+      if (n.recog.length < 4 || n.pop < 1000) fail("至少 4 国承认、人口 1000");
+      if (n.un) fail("已经是会员国");
+      pay(s, 20000000); pass(s, 365); n.un = true;
+      news(s, n.name + "加入联合国！");
+      return "🇺🇳 加入联合国！";
+    },
+    passport() { const n = nationFn(s); pay(s, 100000); n.pop += 200; addHappy(s, 3); pass(s, 30); return "招募了 200 位新居民"; },
+    fiction() { s.fiction = !s.fiction; return s.fiction ? "已开启架空模式" : "已回到现实规则"; },
+    hospital() { const cost = s.plans.insurance ? 300 : 3000; pay(s, cost); pass(s, 2); addHealth(s, 40); return "🏥 看病完成（" + fmt(cost) + "）"; },
+    gym() { pay(s, 200); addHealth(s, 5); addHappy(s, 2); pass(s, 1); return "💪 练了一天"; },
+    degree() { const d = find(DEGREES, str("id")); if (s.degrees.includes(d.id)) fail("已经拿到了"); pay(s, d.price); pass(s, d.days); s.degrees.push(d.id); s.exp += d.exp; return "🎓 取得" + d.name; },
+    date() {
+      if (!s.love) { pay(s, 2000); pass(s, 7); s.love = { name: pick(["小雨", "子涵", "Emma", "阿杰", "晓月", "浩然", "Yuki"]), stage: 0, affinity: 20 }; return "💘 认识了 " + s.love.name; }
+      pay(s, 5000); pass(s, 1); s.love.affinity = clamp(s.love.affinity + 8 + rand(12)); addHappy(s, 8);
+      return "和" + s.love.name + "约会，好感 " + s.love.affinity;
+    },
+    propose() {
+      const l = s.love ?? fail("先认识一个人");
+      if (l.stage >= 2) fail("已经结婚啦");
+      if (l.affinity < (l.stage ? 85 : 55)) fail("好感不够，多约会");
+      if (l.stage === 0) { l.stage = 1; addHappy(s, 15); return l.name + "答应和你在一起了 💕"; }
+      pay(s, 500000); pass(s, 30); l.stage = 2; addHappy(s, 30);
+      return "💒 和" + l.name + "结婚了！";
+    },
+    kid() { if (s.love?.stage !== 2) fail("先结婚"); if (s.kids >= 3) fail("已经很热闹了"); pay(s, 100000); pass(s, 300); s.kids++; addHappy(s, 25); return "👶 家里添了新成员"; },
+    pet() { const [icon, name, price] = PETS[int("i", 0, PETS.length - 1)]; pay(s, price); s.pets.push(icon); addHappy(s, 10); return icon + " 领回了" + name; },
+    donate() { const amt = money(); pay(s, amt); s.donated += amt; addHappy(s, Math.min(25, Math.log10(amt + 1) * 3)); if (amt >= 1e6) news(s, "捐赠 " + fmt(amt)); return "❤️ 捐出 " + fmt(amt); },
+    baccarat() {
+      const side = str("side");
+      const mult = ({ banker: 1.95, player: 2, tie: 9 })[side] ?? fail("请选择庄/闲/和");
+      const bet = Math.floor(money("bet"));
+      pay(s, bet);
+      let r = baccaratRound();
+      while (s.cheat && r.winner !== side) r = baccaratRound();
+      const payout = r.winner === side ? Math.floor(bet * mult) : r.winner === "tie" ? bet : 0;
+      s.balance += payout;
+      return { msg: "", data: { ...r, net: payout - bet } };
+    },
+    setBalance() { const v = num("amount"); if (v < 0 || v > 1e15) fail("超出范围"); s.balance = Math.floor(v); return "余额已修改"; },
+    maxStats() { s.happiness = 100; s.health = 100; return "状态全满"; },
+    cheat() { s.cheat = !s.cheat; return s.cheat ? "🎯 百家乐压啥中啥：开" : "压啥中啥：关"; },
+    rename() { s.name = str("name", 16) || s.name; return "改好啦"; },
+    reset() { for (const k of Object.keys(s)) delete s[k]; Object.assign(s, fresh()); return "已重新开始"; },
+    ai() { return askAI(s, str("text", 200) || fail("说点什么"), runAction); },
+  };
+
+  if (!handlers[type]) fail("未知操作");
+  const r = handlers[type]();
+  return typeof r === "string" ? { msg: r } : r;
+}
+
+// ========== GAME ENGINE ==========
+let state = null;
+let currentPage = "home";
+let busy = false;
+let lock = false;
+let toastTimer = null;
+let investTab = 0;
+let shopTab = 0;
+let phoneApp = "";
+let chatId = "";
+let createKind = "book";
+let createCanvas = null;
+let drawing = false;
+let drawColor = "#111111";
+let drawSize = 6;
+let drawStrokes = 0;
+let casinoSide = "banker";
+let casinoBet = 10000;
+let casinoRound = null;
+let casinoDealing = false;
+let snakeGame = null;
+let g2048Game = null;
+let minesGame = null;
+let memoryGame = null;
+let activeGame = "snake";
+let computerTab = 0;
+let nationTab = 0;
+
+function saveState() { localStorage.setItem("rich-save", JSON.stringify(state)); }
+function loadState() {
+  const raw = localStorage.getItem("rich-save");
+  if (raw) { try { state = JSON.parse(raw); } catch { state = fresh(); } }
+  else state = fresh();
+}
+
+function notify(m) {
+  const el = document.getElementById("toast");
+  el.textContent = m;
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+}
+
+function act(type, args = {}, quiet = false) {
+  if (lock) return null;
+  lock = true; busy = true;
+  try {
+    const out = runAction(state, type, args);
+    if (type === "baccarat") setTimeout(() => { saveState(); render(); }, 600);
+    else { saveState(); render(); }
+    if (out.msg && !quiet) notify(out.msg);
+    return out;
+  } catch (e) {
+    if (e instanceof Fail) { notify(e.message); return null; }
+    throw e;
+  } finally { lock = false; busy = false; }
+}
+
+function go(page) { currentPage = page; window.scrollTo(0, 0); render(); }
+
+// ========== RENDERING ==========
+function h(tag, attrs, ...children) {
+  const el = document.createElement(tag);
+  if (attrs) for (const [k, v] of Object.entries(attrs)) {
+    if (k === "className") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k === "disabled" && v) el.disabled = true;
+    else if (k === "style" && typeof v === "object") Object.assign(el.style, v);
+    else if (k === "html") el.innerHTML = v;
+    else el.setAttribute(k, v);
+  }
+  for (const c of children.flat(Infinity)) {
+    if (c == null || c === false) continue;
+    if (typeof c === "string" || typeof c === "number") el.appendChild(document.createTextNode(String(c)));
+    else if (c instanceof Node) el.appendChild(c);
+  }
+  return el;
+}
+
+function elBtn(text, onClick, opts = {}) {
+  const cls = "btn " + (opts.gold ? "btn-gold " : "") + (opts.className || "");
+  const btn = h("button", { className: cls, disabled: opts.disabled || false, onClick }, text);
+  return btn;
+}
+
+function elCard(title, sub, children) {
+  const card = h("div", { className: "card flex flex-col gap-1" });
+  card.appendChild(h("b", { className: "card-title" }, title));
+  if (sub) card.appendChild(h("div", { className: "card-sub" }, sub));
+  if (children && children.length) {
+    const btns = h("div", { className: "card-btns" });
+    for (const c of children.flat()) btns.appendChild(c);
+    card.appendChild(btns);
+  }
+  return card;
+}
+
+function elH(text) { return h("h3", { className: "h" }, text); }
+function elNote(text) { return h("p", { className: "sub my-2" }, text); }
+function elGrid(...children) { return h("div", { className: "grid-2 sm-grid-3 gap-1" }, ...children); }
+
+// Pages
+function renderHome() {
+  const frag = document.createDocumentFragment();
+  // Net worth card
+  const nw = netWorth(state);
+  frag.appendChild(h("div", { className: "card mt-3", style: { background: "linear-gradient(to bottom right, rgba(120,53,15,.4), rgba(0,0,0,.4))" } },
+    h("div", { className: "sub" }, "总身家"),
+    h("div", { className: "text-3xl font-black text-amber-300" }, fmt(nw)),
+    h("div", { className: "sub" }, state.name + " · 身在" + CITIES[state.city].name + " · 资产 " + state.owned.length + " 件")
+  ));
+
+  // Page grid
+  const PAGES = {
+    ai: { name: "超级AI", icon: "🤖" }, cases: { name: "办事", icon: "🗂️" }, phone: { name: "手机", icon: "📱" },
+    computer: { name: "电脑", icon: "🖥️" }, travel: { name: "环球出行", icon: "✈️" }, fun: { name: "吃喝玩乐", icon: "🍜" },
+    shop: { name: "商城与资产", icon: "🛍️" }, invest: { name: "投资理财", icon: "📈" }, work: { name: "打工", icon: "💼" },
+    create: { name: "写书画画", icon: "🎨" }, outdoor: { name: "射击狩猎", icon: "🎯" }, nation: { name: "买岛建国", icon: "🏝️" },
+    vip: { name: "VIP中心", icon: "👑" }, life: { name: "人生·富豪榜", icon: "❤️" }, casino: { name: "百家乐", icon: "🃏" },
+    settings: { name: "修改器", icon: "🔧" },
+  };
+  const grid = h("div", { className: "mt-3 grid-4" });
+  for (const [id, p] of Object.entries(PAGES)) {
+    const btn = h("button", { className: "card flex flex-col items-center gap-1", style: { cursor: "pointer" }, onClick: () => go(id) },
+      h("span", { className: "text-2xl" }, p.icon),
+      h("span", { className: "text-xs" }, p.name)
+    );
+    grid.appendChild(btn);
+  }
+  frag.appendChild(grid);
+
+  // News
+  frag.appendChild(elH("📰 动态"));
+  const newsDiv = h("div", { className: "card space-y-1" });
+  for (const n of state.news.slice(0, 8)) newsDiv.appendChild(h("div", { className: "sub" }, n));
+  frag.appendChild(newsDiv);
+  return frag;
+}
+
+function renderCases() {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(elH("🗂️ 进行中的事"));
+  if (!state.cases.length) frag.appendChild(elNote("暂无。签证、许可、买房买车、买岛都在这里一步步推进。"));
+  for (const c of state.cases) {
+    const pl = planCase(c, state);
+    const step = pl.steps[c.i];
+    const why = blocked(c, state);
+    const helper = c.stuck ? helperFor(c) : null;
+    const card = h("div", { className: "card " + (c.stuck ? "" : ""), style: c.stuck ? { borderColor: "rgba(248,113,113,.7)" } : {} });
+    card.appendChild(h("b", { className: "text-amber-200" }, ICONS[c.type] + " " + pl.name));
+    card.appendChild(h("div", { className: "sub" }, CITIES[c.city].name + " · 第 " + (c.i + 1) + "/" + pl.steps.length + " 步：" + step.title));
+    const bar = h("div", { className: "progress-bar" });
+    bar.appendChild(h("div", { style: { width: (c.i / pl.steps.length * 100) + "%" } }));
+    card.appendChild(bar);
+    if (c.stuck) {
+      card.appendChild(h("div", { className: "text-sm" }, "⚠️ " + SNAGS[c.stuck][0]));
+      if (helper && c.asked) card.appendChild(h("div", { className: "sub mt-1", style: { background: "rgba(255,255,255,.05)", borderRadius: ".5rem", padding: ".5rem" } }, "👉 找" + helper[0] + "：" + helper[1] + "（" + (helper[2] ? fmt(helper[2]) : "免费") + "，约 " + helper[3] + " 天）"));
+    } else {
+      card.appendChild(h("div", { className: "text-sm" }, "找：" + step.who + " · " + (step.fee ? fmt(step.fee) : "免费") + " · 约 " + step.days + " 天"));
+    }
+    if (why) card.appendChild(h("div", { className: "sub" }, "🔒 " + why));
+    const btns = h("div", { className: "mt-2 flex flex-wrap gap-1" });
+    if (!c.stuck) btns.appendChild(elBtn("办理", () => act("step", { id: c.id }), { gold: true, disabled: !!why }));
+    else if (c.asked) btns.appendChild(elBtn("找" + helper[0], () => act("solve", { id: c.id }), { gold: true, disabled: !!why }));
+    else btns.appendChild(elBtn("🤖 问 AI 找谁", () => act("ask", { id: c.id }), { gold: true }));
+    btns.appendChild(elBtn("⚡AI 一键办妥", () => act("auto", { id: c.id })));
+    btns.appendChild(elBtn("放弃", () => act("drop", { id: c.id })));
+    card.appendChild(btns);
+    frag.appendChild(card);
+  }
+  return frag;
+}
+
+function renderTravel() {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(elH("✈️ 世界各地"));
+  const grid = elGrid();
+  for (const [id, c] of Object.entries(CITIES)) {
+    const isHere = id === state.city;
+    const price = isHere ? 0 : fare(state, id);
+    const ok = canEnter(state, id);
+    const children = [];
+    if (isHere) children.push(elBtn("📍 当前位置", null, { disabled: true }));
+    else if (ok) children.push(elBtn("出发", () => act("travel", { city: id }), { gold: true }));
+    else children.push(elBtn("办签证", () => act("visa", { item: c.visa })));
+    grid.appendChild(elCard(c.name,
+      isHere ? "你在这里 · 月生活费 " + fmt(c.live) :
+        "机票约 " + fmt(price) + (c.visa ? "\n" + VISAS[c.visa][0] + " " + (ok ? "✅" : "❗") : "\n可直接前往"),
+      children
+    ));
+  }
+  frag.appendChild(grid);
+  return frag;
+}
+
+function renderFun() {
+  const frag = document.createDocumentFragment();
+  const c = CITIES[state.city];
+  const [pn, pp, pj, rate, prize] = c.play;
+  frag.appendChild(elH("🍽️ " + c.name + "美食"));
+  const fg = elGrid();
+  c.food.forEach((f, i) => fg.appendChild(elCard(f[0], fmt(f[1]) + " · 快乐 +" + f[2], [elBtn("品尝", () => act("food", { i }))])));
+  frag.appendChild(fg);
+  frag.appendChild(elH("🎡 游玩（耗时 1 天）"));
+  const ag = elGrid();
+  c.act.forEach((a, i) => ag.appendChild(elCard(a[0], (a[1] ? fmt(a[1]) : "免费") + " · 快乐 +" + a[2], [elBtn("体验", () => act("act", { i }))])));
+  frag.appendChild(ag);
+  frag.appendChild(elH("🎲 本地特色"));
+  const pg = elGrid();
+  pg.appendChild(elCard(pn, fmt(pp) + " · 快乐 +" + pj + (rate ? " · " + (rate * 100).toFixed(2) + "% 中 " + fmt(prize) : ""), [elBtn("试一把", () => act("play"))]));
+  frag.appendChild(pg);
+  return frag;
+}
+
+function renderWork() {
+  const frag = document.createDocumentFragment();
+  const c = CITIES[state.city];
+  const legal = ["shanghai", "sanya"].includes(state.city) || state.permits[state.city];
+  frag.appendChild(elH("💼 " + c.name + "的工作"));
+  frag.appendChild(elNote("累计经验 " + state.exp + " 个月 · 上海连续社保 " + state.social + " 个月 · 月生活费 " + fmt(c.live) + " · 综合税费约 " + Math.round(c.tax * 100) + "%"));
+  if (!legal) {
+    frag.appendChild(elCard("游客身份不能打工", "需先由雇主担保办理工作/居留许可", [elBtn("办当地许可", () => { act("permit"); go("cases"); }, { gold: true })]));
+  } else {
+    const grid = elGrid();
+    c.jobs.forEach((job, i) => {
+      const net = Math.round(job[1] * (1 - c.tax) - c.live);
+      grid.appendChild(elCard(job[0], "税前 " + fmt(job[1]) + "/月\n结余 " + fmt(net) + "\n" + (state.exp < job[2] ? "需经验 " + job[2] + " 个月" : "快乐 -3 健康 -2/月"),
+        [elBtn("1个月", () => act("job", { i, months: 1 }), { disabled: state.exp < job[2] }),
+         elBtn("1年", () => act("job", { i, months: 12 }), { disabled: state.exp < job[2] })]
+      ));
+    });
+    frag.appendChild(grid);
+  }
+  return frag;
+}
+
+function renderShop() {
+  const frag = document.createDocumentFragment();
+  const cats = [...new Set(GOODS.map(g => g.cat)), "会员套餐"];
+  const allTabs = [...cats, "房车奢品", "我的物品"];
+  // Tab bar
+  const tabBar = h("div", { className: "tab-bar" });
+  allTabs.forEach((t, i) => {
+    tabBar.appendChild(elBtn(t, () => { shopTab = i; render(); }, { gold: shopTab === i }));
+  });
+  frag.appendChild(tabBar);
+
+  const tab = allTabs[shopTab];
+  if (cats.includes(tab) && tab !== "会员套餐") {
+    const grid = elGrid();
+    for (const g of GOODS.filter(x => x.cat === tab)) {
+      const subParts = [fmt(g.price)];
+      if (g.joy) subParts.push("快乐+" + g.joy);
+      if (g.health) subParts.push("健康" + (g.health > 0 ? "+" : "") + g.health);
+      if (g.compute) subParts.push("月收入约 " + fmt(g.compute) + " · 电费 " + fmt((g.power * 24 * 30 / 1000) * 0.8));
+      if (g.note) subParts.push(g.note);
+      if (state.inv[g.id]) subParts.push("已拥有 ×" + state.inv[g.id]);
+      grid.appendChild(elCard(g.name, subParts.join(" · "),
+        [elBtn("购买", () => act("buyGood", { id: g.id, qty: 1 }), { gold: true }),
+         !g.consume && g.cat === "服务器" ? elBtn("×10", () => act("buyGood", { id: g.id, qty: 10 })) : null]
+      ));
+    }
+    frag.appendChild(h("div", { className: "mt-2" }, grid));
+  }
+  if (tab === "网络" || tab === "会员套餐" || tab === "服务器") {
+    frag.appendChild(elH("📶 月付套餐与服务"));
+    const grid = elGrid();
+    for (const p of PLANS) {
+      grid.appendChild(elCard(p.name, fmt(p.monthly) + "/月 · " + p.note,
+        [elBtn(state.plans[p.id] ? "退订" : "开通", () => act("plan", { id: p.id }), { gold: !state.plans[p.id] })]
+      ));
+    }
+    frag.appendChild(grid);
+  }
+  if (tab === "房车奢品") {
+    const city = CITIES[state.city];
+    frag.appendChild(elH("🏙️ " + city.name + "大宗资产"));
+    const grid = elGrid();
+    TYPES.forEach((type, i) => {
+      const [name, price] = city.goods[i];
+      const active = state.cases.some(c => c.id === type + ":" + state.city);
+      grid.appendChild(elCard(ICONS[type] + " " + name, "参考价 " + fmt(price) + "（税费另计）",
+        [active ? elBtn("查看进度", () => go("cases")) : elBtn("开始办理", () => { act("buyAsset", { type }); go("cases"); }, { gold: true })]
+      ));
+    });
+    frag.appendChild(grid);
+    frag.appendChild(elNote(city.home[2]));
+  }
+  if (tab === "我的物品") {
+    frag.appendChild(elH("🏘️ 固定资产（" + state.owned.length + "）"));
+    const grid = elGrid();
+    for (const a of state.owned) {
+      const m = Math.round(a.value * (UPKEEP[a.type] || 0));
+      grid.appendChild(elCard(ICONS[a.type] + " " + a.name,
+        CITIES[a.city].name + "\n买价 " + fmt(a.price) + " · 现值 " + fmt(a.value) + (m ? "\n每月" + (m > 0 ? "租金 +" : "养护 -") + fmt(Math.abs(m)) : ""),
+        [elBtn("出售", () => act("sellAsset", { id: a.id }))]
+      ));
+    }
+    frag.appendChild(grid);
+    if (state.islands.length) frag.appendChild(elNote("🏝️ 岛屿：" + state.islands.map(id => ISLANDS.find(i => i.id === id)?.name).join("、")));
+
+    const items = GOODS.filter(g => state.inv[g.id]);
+    if (items.length) {
+      frag.appendChild(elH("📦 物品（可二手转卖）"));
+      const ig = elGrid();
+      for (const g of items) {
+        ig.appendChild(elCard(g.name + " ×" + state.inv[g.id], g.resale ? "二手价 " + fmt(g.price * g.resale) : "不可转卖",
+          [g.resale ? elBtn("卖 1 件", () => act("sellGood", { id: g.id, qty: 1 })) : null]
+        ));
+      }
+      frag.appendChild(ig);
+    }
+  }
+  return frag;
+}
+
+function renderInvest() {
+  const frag = document.createDocumentFragment();
+  const tabs = ["行情", "银行", "公司"];
+  const tabBar = h("div", { className: "tab-bar" });
+  tabs.forEach((t, i) => tabBar.appendChild(elBtn(t, () => { investTab = i; render(); }, { gold: investTab === i })));
+  frag.appendChild(tabBar);
+
+  if (investTab === 0) {
+    frag.appendChild(elNote("模拟行情（非真实价格，不构成投资建议）。涨红跌绿，时间推进才会波动。"));
+    frag.appendChild(h("div", { className: "mb-2 flex gap-2" }, elBtn("下一天", () => act("wait", { days: 1 })), elBtn("过一个月", () => act("wait", { days: 30 }))));
+    const grid = h("div", { className: "flex flex-col gap-2" });
+    for (const m of MARKET) {
+      const p = state.prices[m.sym], hist = state.history[m.sym];
+      const hold = state.hold[m.sym];
+      const chg = (p / hist[hist.length - 2] - 1) * 100;
+      const val = (hold?.qty || 0) * p;
+      const card = h("div", { className: "card" });
+      card.appendChild(h("div", { className: "flex justify-between gap-2" },
+        h("b", { className: "text-amber-200" }, m.name + " " + m.kind),
+        h("span", { className: chg >= 0 ? "text-red-400" : "text-emerald-400" }, fmt(p) + " " + (chg >= 0 ? "+" : "") + chg.toFixed(1) + "%")
+      ));
+      // Sparkline
+      const min = Math.min(...hist), max = Math.max(...hist);
+      const pts = hist.map((v, i) => (i / (hist.length - 1) * 100) + "," + (28 - ((v - min) / (max - min || 1)) * 26)).join(" ");
+      const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 100 30"); svg.setAttribute("preserveAspectRatio", "none");
+      svg.style.height = "2rem"; svg.style.width = "100%";
+      const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+      poly.setAttribute("points", pts); poly.setAttribute("fill", "none");
+      poly.setAttribute("stroke", hist[hist.length - 1] >= hist[0] ? "#f87171" : "#34d399");
+      poly.setAttribute("stroke-width", "1.5"); poly.setAttribute("vector-effect", "non-scaling-stroke");
+      svg.appendChild(poly);
+      card.appendChild(svg);
+      if (hold) card.appendChild(h("div", { className: "sub" }, "持仓 " + fmt(val) + " · 盈亏 " + fmt(val - hold.cost)));
+      const btns = h("div", { className: "mt-1 flex gap-1" });
+      btns.appendChild(elBtn("买入", () => { const amt = prompt("买入金额：", "1000000"); if (amt) act("buyStock", { sym: m.sym, amount: Number(amt) }); }, { gold: true }));
+      btns.appendChild(elBtn("卖一半", () => act("sellStock", { sym: m.sym, pct: 50 }), { disabled: !hold }));
+      btns.appendChild(elBtn("清仓", () => act("sellStock", { sym: m.sym, pct: 100 }), { disabled: !hold }));
+      card.appendChild(btns);
+      grid.appendChild(card);
+    }
+    frag.appendChild(grid);
+  }
+  if (investTab === 1) {
+    frag.appendChild(h("div", { className: "mt-3" }));
+    frag.appendChild(elCard("🏦 私人银行",
+      "活期现金 " + fmt(state.balance) + " · 定存 " + fmt(state.deposit) + "（月息 0.18%）\n贷款 " + fmt(state.loan) + "（月息 0.4%）· 可借 " + fmt(Math.max(0, netWorth(state) * 0.5 - state.loan)),
+      [
+        elBtn("存入", () => { const a = prompt("金额：", "1000000"); if (a) act("bank", { op: "deposit", amount: Number(a) }); }),
+        elBtn("取出", () => { const a = prompt("金额："); if (a) act("bank", { op: "withdraw", amount: Number(a) }); }),
+        elBtn("贷款", () => { const a = prompt("金额："); if (a) act("bank", { op: "borrow", amount: Number(a) }); }),
+        elBtn("还款", () => { const a = prompt("金额："); if (a) act("bank", { op: "repay", amount: Number(a) }); }),
+      ]
+    ));
+  }
+  if (investTab === 2) {
+    const c = state.company;
+    if (!c) {
+      const card = h("div", { className: "card mt-3 flex flex-col gap-2" });
+      card.appendChild(h("b", { className: "text-amber-200" }, "🏢 注册公司"));
+      const nameInput = h("input", { className: "input", placeholder: "公司名", maxLength: "20" });
+      card.appendChild(nameInput);
+      card.appendChild(elBtn("注册", () => {
+        const name = nameInput.value || "我的公司";
+        const capital = Number(prompt("注册资本（至少10万）：", "1000000"));
+        act("found", { name, capital, industry: "AI 科技" });
+      }, { gold: true }));
+      frag.appendChild(card);
+    } else {
+      frag.appendChild(h("div", { className: "mt-3" }));
+      frag.appendChild(elCard("🏢 " + c.name + (c.listed ? "（已上市）" : ""),
+        c.industry + " · 员工 " + c.staff + " 人\n估值 " + fmt(c.value) + " · 上月利润 " + fmt(c.last),
+        [
+          elBtn("招 10 人", () => act("hire", { n: 10 })),
+          elBtn("裁 10 人", () => act("hire", { n: -10 })),
+          elBtn("增资", () => { const a = prompt("金额："); if (a) act("fund", { amount: Number(a) }); }),
+          elBtn("经营一个月", () => act("wait", { days: 30 })),
+          !c.listed ? elBtn("IPO 上市", () => act("ipo"), { gold: true }) : null,
+          elBtn("卖掉公司", () => act("sellCompany")),
+        ]
+      ));
+    }
+  }
+  return frag;
+}
+
+function renderPhone() {
+  if (!online(state)) return elCard("📵 没有网络", "需要一部手机，并开通手机流量套餐或宽带。", [elBtn("去商城 → 网络", () => go("shop"), { gold: true })]);
+
+  const APPS = [
+    { id: "x", name: "X", icon: "𝕏", bg: "#000" }, { id: "moments", name: "朋友圈", icon: "🌿", bg: "#047857" },
+    { id: "wechat", name: "微信", icon: "💬", bg: "#16a34a" }, { id: "qq", name: "QQ", icon: "🐧", bg: "#2563eb" },
+    { id: "tg", name: "Telegram", icon: "✈️", bg: "#0891b2" }, { id: "douyin", name: "抖音", icon: "🎵", bg: "#171717" },
+    { id: "kuaishou", name: "快手", icon: "📹", bg: "#ea580c" }, { id: "bili", name: "哔哩哔哩", icon: "📺", bg: "#db2777" },
+  ];
+
+  if (!phoneApp) {
+    const frag = document.createDocumentFragment();
+    frag.appendChild(elH("📱 我的手机"));
+    const grid = h("div", { className: "grid-4" });
+    for (const a of APPS) {
+      const btn = h("button", { className: "flex flex-col items-center gap-1", style: { cursor: "pointer", fontSize: ".75rem", color: "#eadfc4", background: "none", border: "none" }, onClick: () => { phoneApp = a.id; render(); } },
+        h("span", { className: "text-3xl", style: { display: "grid", placeItems: "center", width: "4rem", height: "4rem", borderRadius: "1rem", background: a.bg, color: "#fff" } }, a.icon),
+        a.name
+      );
+      grid.appendChild(btn);
+    }
+    frag.appendChild(grid);
+    frag.appendChild(elNote("这些是游戏内的模拟应用，与现实平台无关。"));
+    return frag;
+  }
+
+  const meta = APPS.find(a => a.id === phoneApp);
+  const frag = document.createDocumentFragment();
+  frag.appendChild(h("div", { className: "mt-3 flex items-center gap-2" },
+    elBtn("‹ 返回", () => { phoneApp = ""; render(); }),
+    h("b", { className: "text-lg" }, meta.icon + " " + meta.name)
+  ));
+
+  const isFeed = FEEDS.some(f => f.id === phoneApp);
+  if (isFeed) {
+    const feed = FEEDS.find(f => f.id === phoneApp);
+    const posts = state.posts.filter(p => p.app === phoneApp);
+    const blue = phoneApp === "x" && hasVip(state, "xprem");
+
+    frag.appendChild(h("div", { className: "sub my-2" }, "@" + state.name + (blue ? " ☑️" : "") + " · 粉丝 " + (state.followers[phoneApp] || 0).toLocaleString()));
+
+    const form = h("div", { className: "card flex flex-col gap-2" });
+    const ta = h("textarea", { className: "input", rows: "3", maxLength: "280", placeholder: feed.video ? "写视频标题/内容" : "想说什么就说什么…" });
+    form.appendChild(ta);
+    form.appendChild(elBtn(feed.video ? "🎬 拍摄并发布" : "发布", () => {
+      if (ta.value.trim()) { if (act("post", { app: phoneApp, text: ta.value })) ta.value = ""; }
+    }, { gold: true, disabled: busy }));
+    frag.appendChild(form);
+
+    const postsDiv = h("div", { className: "mt-2 space-y-2" });
+    for (const p of posts) {
+      const post = h("div", { className: "card" });
+      post.appendChild(h("div", { className: "text-sm" }, h("b", {}, state.name), blue ? " ☑️ " : " ", h("span", { className: "sub" }, "第" + (p.day + 1) + "天")));
+      if (feed.video) post.appendChild(h("div", { className: "my-1", style: { height: "7rem", display: "grid", placeItems: "center", borderRadius: ".75rem", background: "linear-gradient(to bottom right, #1e293b, #701a75)", fontSize: "2.5rem" } }, "▶️"));
+      post.appendChild(h("p", { className: "my-1 break-words", style: { whiteSpace: "pre-wrap" } }, p.text));
+      post.appendChild(h("div", { className: "sub" }, "👁 " + p.views.toLocaleString() + " · ❤️ " + p.likes.toLocaleString() + (p.income ? " · 💰 " + fmt(p.income) : "")));
+      if (p.comments.length) {
+        const cDiv = h("div", { className: "mt-2 space-y-1", style: { borderTop: "1px solid rgba(255,255,255,.1)", paddingTop: ".5rem", fontSize: ".875rem" } });
+        for (const c of p.comments.slice(-8)) {
+          cDiv.appendChild(h("div", {}, h("span", { className: "text-sky-300" }, c.who), "：" + c.text));
+        }
+        post.appendChild(cDiv);
+      }
+      // Reply form
+      const replyInput = h("input", { className: "input flex-1 text-sm", placeholder: "回复评论…", maxLength: "140" });
+      const replyForm = h("div", { className: "mt-2 flex gap-1" },
+        replyInput,
+        elBtn("发送", () => { if (replyInput.value.trim()) { if (act("reply", { id: p.id, text: replyInput.value }, true)) replyInput.value = ""; } }, { disabled: busy })
+      );
+      post.appendChild(replyForm);
+      postsDiv.appendChild(post);
+    }
+    if (!posts.length) postsDiv.appendChild(elNote("还没有内容，发第一条吧！"));
+    frag.appendChild(postsDiv);
+  } else {
+    // Chat apps
+    const list = CONTACTS.filter(c => c.app === phoneApp);
+    if (!chatId || !list.find(c => c.id === chatId)) chatId = list[0]?.id || "";
+
+    const tabs = h("div", { className: "my-2 flex gap-1", style: { overflowX: "auto" } });
+    for (const c of list) tabs.appendChild(elBtn(c.icon + " " + c.name, () => { chatId = c.id; render(); }, { gold: chatId === c.id }));
+    frag.appendChild(tabs);
+
+    const box = h("div", { className: "chat-box card" });
+    const log = state.chats[chatId] || [];
+    if (!log.length) box.appendChild(h("div", { className: "sub", style: { margin: "auto" } }, "打个招呼吧～"));
+    for (const m of log) {
+      const msg = h("div", { className: "chat-msg " + (m.me ? "me" : "other") });
+      if (!m.me) msg.appendChild(h("div", { className: "who" }, m.who));
+      msg.appendChild(document.createTextNode(m.text));
+      box.appendChild(msg);
+    }
+    frag.appendChild(box);
+
+    const input = h("input", { className: "input flex-1", placeholder: "发消息…", maxLength: "200" });
+    frag.appendChild(h("div", { className: "mt-2 flex gap-1" },
+      input,
+      elBtn("发送", () => { if (input.value.trim()) { if (act("chat", { contact: chatId, text: input.value }, true)) input.value = ""; } }, { gold: true, disabled: busy })
+    ));
+    frag.appendChild(h("div", { className: "mt-2 flex gap-1" },
+      elBtn("🧧 88", () => act("redPacket", { contact: chatId, amount: 88 })),
+      elBtn("🧧 888", () => act("redPacket", { contact: chatId, amount: 888 })),
+      elBtn("🧧 66666", () => act("redPacket", { contact: chatId, amount: 66666 }))
+    ));
+  }
+  return frag;
+}
+
+function renderAI() {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(elH("🤖 超级 AI"));
+  frag.appendChild(elNote("游戏内模拟 AI：按规则理解指令并直接替你操作，不联网。"));
+
+  const box = h("div", { className: "card flex flex-col gap-2", style: { height: "46vh", overflowY: "auto" } });
+  for (const m of state.ai) {
+    const cls = "text-sm " + (m.me ? "" : "") ;
+    const div = h("div", {
+      className: "text-sm",
+      style: { maxWidth: "90%", borderRadius: "1rem", padding: ".5rem .75rem", whiteSpace: "pre-wrap", alignSelf: m.me ? "flex-end" : "flex-start", background: m.me ? "rgba(180,83,9,.6)" : "rgba(255,255,255,.1)" }
+    }, m.text);
+    box.appendChild(div);
+  }
+  frag.appendChild(box);
+
+  // Quick buttons
+  const quickDiv = h("div", { className: "my-2 flex flex-wrap gap-1" });
+  for (const t of ["我现在该做什么", "我有多少钱", "买100万比特币", "买服务器", "解决卡住", "继续办理", "带我去东京", "发帖 今天又是富有的一天"]) {
+    quickDiv.appendChild(elBtn(t, () => act("ai", { text: t }, true), { disabled: busy }));
+  }
+  frag.appendChild(quickDiv);
+
+  const input = h("input", { className: "input flex-1", maxLength: "200", placeholder: "对 AI 下指令或提问…" });
+  frag.appendChild(h("div", { className: "flex gap-1" },
+    input,
+    elBtn("发送", () => { if (input.value.trim()) { if (act("ai", { text: input.value }, true)) input.value = ""; } }, { gold: true, disabled: busy })
+  ));
+  return frag;
+}
+
+function renderComputer() {
+  if (!hasPC(state)) return elCard("🖥️ 你还没有电脑", "买一台笔记本或游戏主机就能玩小游戏。", [elBtn("买顶配主机 ¥45,000", () => act("buyGood", { id: "gamingpc", qty: 1 }), { gold: true }), elBtn("去商城看看", () => go("shop"))]);
+
+  const frag = document.createDocumentFragment();
+  const tabs = ["小游戏", "道具交易所"];
+  const tabBar = h("div", { className: "tab-bar" });
+  tabs.forEach((t, i) => tabBar.appendChild(elBtn(t, () => { computerTab = i; render(); }, { gold: computerTab === i })));
+  frag.appendChild(tabBar);
+  frag.appendChild(h("div", { className: "sub mt-2" }, "🪙 游戏币 " + state.coins.toLocaleString()));
+
+  if (computerTab === 0) {
+    const games = ["snake", "2048", "mines", "memory"];
+    const gameNames = { snake: "🐍 贪吃蛇", "2048": "🔢 2048", mines: "💣 扫雷", memory: "🃏 记忆翻牌" };
+    const gameTabs = h("div", { className: "my-2 flex gap-1", style: { overflowX: "auto" } });
+    for (const g of games) gameTabs.appendChild(elBtn(gameNames[g], () => { activeGame = g; render(); }, { gold: activeGame === g }));
+    frag.appendChild(gameTabs);
+
+    const gameArea = h("div", { className: "card" });
+    if (activeGame === "snake") gameArea.appendChild(renderSnake());
+    else if (activeGame === "2048") gameArea.appendChild(render2048());
+    else if (activeGame === "mines") gameArea.appendChild(renderMines());
+    else if (activeGame === "memory") gameArea.appendChild(renderMemory());
+    frag.appendChild(gameArea);
+    frag.appendChild(elNote("最高分 " + (state.scores[activeGame] || 0) + " · 赢游戏拿游戏币"));
+  } else {
+    frag.appendChild(elH("🎒 背包 & 市场"));
+    const grid = elGrid();
+    for (const l of LOOT) {
+      const price = Math.round(lootPrice(state, l.id));
+      grid.appendChild(elCard(l.icon + " " + l.name, l.rarity + " · 市价 " + price + " 币 · 持有 " + (state.loot[l.id] || 0),
+        [elBtn("买", () => act("lootBuy", { id: l.id }), { disabled: state.coins < price }),
+         elBtn("卖", () => act("lootSell", { id: l.id }), { gold: true, disabled: !state.loot[l.id] })]
+      ));
+    }
+    frag.appendChild(grid);
+    frag.appendChild(h("div", { className: "mt-2 flex flex-wrap gap-2" },
+      elBtn("📦 开宝箱 800 币", () => act("lootBox"), { gold: true }),
+      elBtn("刷新行情(过1天)", () => act("wait", { days: 1 }))
+    ));
+    frag.appendChild(elH("💱 游戏币兑换"));
+    const amtInput = h("input", { className: "input", type: "number", value: "1000", style: { width: "8rem" } });
+    frag.appendChild(h("div", { className: "card flex flex-wrap items-center gap-2" },
+      amtInput,
+      elBtn("充值（1元=1币）", () => act("coins", { op: "buy", amount: Number(amtInput.value) })),
+      elBtn("提现（9折）", () => act("coins", { op: "sell", amount: Number(amtInput.value) }))
+    ));
+  }
+  return frag;
+}
+
+// Mini games
+function renderSnake() {
+  const N = 15;
+  if (!snakeGame) snakeGame = { body: [112], food: 40, dir: "right", next: "right", score: 0, running: false, over: false };
+  const div = h("div", { className: "text-center" });
+  div.appendChild(h("div", { className: "mb-2" }, "🍎 " + snakeGame.score + (snakeGame.over ? " · 游戏结束" : "")));
+
+  const grid = h("div", { style: { display: "grid", gridTemplateColumns: "repeat(" + N + ",1fr)", gap: "1px", maxWidth: "16rem", margin: "0 auto", background: "#292524", padding: ".25rem", borderRadius: ".5rem", aspectRatio: "1" } });
+  for (let i = 0; i < N * N; i++) {
+    let bg = "#292524";
+    if (snakeGame.body[0] === i) bg = "#bef264";
+    else if (snakeGame.body.includes(i)) bg = "#65a30d";
+    else if (snakeGame.food === i) bg = "#ef4444";
+    grid.appendChild(h("div", { style: { borderRadius: "1px", background: bg } }));
+  }
+  div.appendChild(grid);
+
+  if (!snakeGame.running) {
+    div.appendChild(elBtn("开始", () => {
+      snakeGame = { body: [112], food: 40, dir: "right", next: "right", score: 0, running: true, over: false };
+      runSnake(); render();
+    }, { gold: true }));
+  }
+
+  // D-pad
+  const pad = h("div", { className: "mt-2 flex flex-col items-center gap-1" });
+  pad.appendChild(elBtn("↑", () => turn("up")));
+  pad.appendChild(h("div", { className: "flex gap-1" },
+    elBtn("←", () => turn("left")),
+    elBtn("↓", () => turn("down")),
+    elBtn("→", () => turn("right"))
+  ));
+  div.appendChild(pad);
+  return div;
+}
+
+function turn(d) {
+  if (!snakeGame || !snakeGame.running) return;
+  const opp = { up: "down", down: "up", left: "right", right: "left" };
+  if (opp[d] !== snakeGame.dir) snakeGame.next = d;
+}
+
+function runSnake() {
+  if (!snakeGame?.running) return;
+  const N = 15;
+  const interval = setInterval(() => {
+    if (!snakeGame?.running) { clearInterval(interval); return; }
+    snakeGame.dir = snakeGame.next;
+    const head = snakeGame.body[0];
+    const x = head % N + (snakeGame.dir === "left" ? -1 : snakeGame.dir === "right" ? 1 : 0);
+    const y = Math.floor(head / N) + (snakeGame.dir === "up" ? -1 : snakeGame.dir === "down" ? 1 : 0);
+    const nh = y * N + x, eat = nh === snakeGame.food;
+    if (x < 0 || x >= N || y < 0 || y >= N || (eat ? snakeGame.body : snakeGame.body.slice(0, -1)).includes(nh)) {
+      clearInterval(interval);
+      snakeGame.running = false; snakeGame.over = true;
+      act("score", { game: "snake", score: snakeGame.score });
+      return;
+    }
+    snakeGame.body = [nh, ...snakeGame.body];
+    if (eat) { snakeGame.score++; do { snakeGame.food = Math.floor(Math.random() * N * N); } while (snakeGame.body.includes(snakeGame.food)); }
+    else snakeGame.body.pop();
+    render();
+  }, 170);
+}
+
+function render2048() {
+  const N = 4;
+  function spawn(g) { const empty = g.map((v, i) => v ? -1 : i).filter(i => i >= 0); if (empty.length) g[empty[Math.floor(Math.random() * empty.length)]] = Math.random() < 0.9 ? 2 : 4; return g; }
+  function slide(g, d) {
+    const out = [...g]; let gain = 0;
+    for (let k = 0; k < 4; k++) {
+      const idx = [0,1,2,3].map(j => d === "left" ? k*4+j : d === "right" ? k*4+3-j : d === "up" ? j*4+k : (3-j)*4+k);
+      const vals = idx.map(i => g[i]).filter(Boolean), res = [];
+      for (let j = 0; j < vals.length; j++) {
+        if (vals[j] === vals[j+1]) { res.push(vals[j]*2); gain += vals[j]*2; j++; } else res.push(vals[j]);
+      }
+      idx.forEach((i, j) => out[i] = res[j] || 0);
+    }
+    return { out, gain, moved: out.some((v, i) => v !== g[i]) };
+  }
+  function stuck2048(g) { return ["up","down","left","right"].every(d => !slide(g, d).moved); }
+
+  if (!g2048Game) g2048Game = { g: spawn(spawn(Array(16).fill(0))), score: 0, done: false };
+
+  const div = h("div", { className: "text-center" });
+  div.appendChild(h("div", { className: "mb-2" }, "分数 " + g2048Game.score + (g2048Game.done ? " · 结束" : "")));
+
+  const grid = h("div", { className: "g2048-grid" });
+  for (let i = 0; i < 16; i++) {
+    const v = g2048Game.g[i];
+    const bg = v ? "hsl(" + (40 - Math.log2(v) * 12) + " 75% " + (55 - Math.log2(v) * 2) + "%)" : "#292524";
+    grid.appendChild(h("div", { className: "g2048-cell", style: { background: bg } }, v || ""));
+  }
+  div.appendChild(grid);
+
+  const move2048 = (d) => {
+    if (g2048Game.done) return;
+    const r = slide(g2048Game.g, d);
+    if (!r.moved) return;
+    g2048Game.g = spawn(r.out);
+    g2048Game.score += r.gain;
+    g2048Game.done = stuck2048(g2048Game.g);
+    if (g2048Game.done) act("score", { game: "2048", score: g2048Game.score });
+    render();
+  };
+
+  const pad = h("div", { className: "mt-2 flex flex-col items-center gap-1" });
+  pad.appendChild(elBtn("↑", () => move2048("up")));
+  pad.appendChild(h("div", { className: "flex gap-1" }, elBtn("←", () => move2048("left")), elBtn("↓", () => move2048("down")), elBtn("→", () => move2048("right"))));
+  div.appendChild(pad);
+  div.appendChild(h("div", { className: "mt-2 flex justify-center gap-2" },
+    elBtn("结算奖励", () => { g2048Game.done = true; act("score", { game: "2048", score: g2048Game.score }); render(); }, { gold: true, disabled: g2048Game.done || !g2048Game.score }),
+    elBtn("新一局", () => { g2048Game = { g: spawn(spawn(Array(16).fill(0))), score: 0, done: false }; render(); })
+  ));
+  return div;
+}
+
+function renderMines() {
+  const N = 8;
+  function around(i) {
+    const x = i % 8, y = Math.floor(i / 8), out = [];
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
+      const a = x + dx, b = y + dy;
+      if ((dx || dy) && a >= 0 && a < 8 && b >= 0 && b < 8) out.push(b * 8 + a);
+    }
+    return out;
+  }
+  function plantMines(safe) { const set = new Set(); while (set.size < 10) { const m = Math.floor(Math.random() * 64); if (m !== safe) set.add(m); } return [...set]; }
+
+  if (!minesGame) minesGame = { mines: [], open: [], flags: [], status: "" };
+  let flagMode = false;
+
+  const div = h("div", { className: "text-center" });
+  div.appendChild(h("div", { className: "mb-2" }, "💣 10 颗雷 " + minesGame.status));
+
+  const grid = h("div", { className: "mines-grid" });
+  for (let i = 0; i < 64; i++) {
+    const isOpen = minesGame.open.includes(i);
+    const isBoom = !!minesGame.status && minesGame.mines.includes(i);
+    const n = isOpen ? around(i).filter(x => minesGame.mines.includes(x)).length : 0;
+    const cell = h("button", {
+      className: "mines-cell " + (isOpen ? "open" : "closed"),
+      onClick: () => {
+        if (minesGame.status || minesGame.open.includes(i)) return;
+        if (flagMode) { minesGame.flags = minesGame.flags.includes(i) ? minesGame.flags.filter(f => f !== i) : [...minesGame.flags, i]; render(); return; }
+        if (minesGame.flags.includes(i)) return;
+        if (!minesGame.mines.length) minesGame.mines = plantMines(i);
+        if (minesGame.mines.includes(i)) { minesGame.status = "💥 踩雷了"; act("score", { game: "mines", score: 0 }); render(); return; }
+        const open = new Set(minesGame.open), queue = [i];
+        while (queue.length) { const c = queue.pop(); if (open.has(c)) continue; open.add(c); if (!around(c).some(n2 => minesGame.mines.includes(n2))) queue.push(...around(c)); }
+        minesGame.open = [...open];
+        if (open.size === 54) { minesGame.status = "🎉 胜利"; act("score", { game: "mines", score: 1 }); }
+        render();
+      }
+    }, isBoom ? "💣" : minesGame.flags.includes(i) ? "🚩" : (n || ""));
+    grid.appendChild(cell);
+  }
+  div.appendChild(grid);
+
+  div.appendChild(h("div", { className: "mt-2 flex justify-center gap-2" },
+    elBtn("🚩 插旗模式", () => { flagMode = !flagMode; render(); }, { gold: flagMode }),
+    elBtn("新一局", () => { minesGame = { mines: [], open: [], flags: [], status: "" }; render(); })
+  ));
+  return div;
+}
+
+function renderMemory() {
+  const ICONS = ["🚀", "💎", "🐉", "🏝️", "🚗", "👑", "🎸", "🦊"];
+  function shuffle() { return [...ICONS, ...ICONS].map(v => [Math.random(), v]).sort((a, b) => a[0] - b[0]).map(x => x[1]); }
+
+  if (!memoryGame) memoryGame = { cards: shuffle(), open: [], done: [], moves: 0 };
+
+  const div = h("div", { className: "text-center" });
+  div.appendChild(h("div", { className: "mb-2" }, "步数 " + memoryGame.moves + (memoryGame.done.length === 16 ? " · 🎉 完成" : "")));
+
+  const grid = h("div", { className: "memory-grid" });
+  for (let i = 0; i < 16; i++) {
+    const show = memoryGame.open.includes(i) || memoryGame.done.includes(i);
+    grid.appendChild(h("button", {
+      className: "memory-cell",
+      onClick: () => {
+        if (memoryGame.open.length >= 2 || memoryGame.open.includes(i) || memoryGame.done.includes(i)) return;
+        memoryGame.open.push(i);
+        if (memoryGame.open.length < 2) { render(); return; }
+        memoryGame.moves++;
+        if (memoryGame.cards[memoryGame.open[0]] === memoryGame.cards[memoryGame.open[1]]) {
+          memoryGame.done.push(...memoryGame.open);
+          memoryGame.open = [];
+          if (memoryGame.done.length === 16) act("score", { game: "memory", score: Math.max(5, 40 - memoryGame.moves) });
+        } else setTimeout(() => { memoryGame.open = []; render(); }, 700);
+        render();
+      }
+    }, show ? memoryGame.cards[i] : "❔"));
+  }
+  div.appendChild(grid);
+  div.appendChild(elBtn("新一局", () => { memoryGame = { cards: shuffle(), open: [], done: [], moves: 0 }; render(); }));
+  return div;
+}
+
+function renderCreate() {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(elH("✍️ 创作工坊"));
+
+  frag.appendChild(h("div", { className: "mb-2 flex gap-1" },
+    elBtn("📖 写书", () => { createKind = "book"; render(); }, { gold: createKind === "book" }),
+    elBtn("🎨 画画", () => { createKind = "art"; render(); }, { gold: createKind === "art" })
+  ));
+
+  const card = h("div", { className: "card flex flex-col gap-2" });
+  const titleInput = h("input", { className: "input", placeholder: "作品名", maxLength: "30" });
+  card.appendChild(titleInput);
+
+  if (createKind === "book") {
+    const genreSelect = h("select", { className: "input" });
+    for (const g of GENRES) genreSelect.appendChild(h("option", { value: g }, g));
+    card.appendChild(genreSelect);
+
+    const ta = h("textarea", { className: "input", rows: "8", maxLength: "3000", placeholder: "开始写你的书（至少 20 字）…" });
+    card.appendChild(ta);
+
+    card.appendChild(elBtn("🤖 AI 帮我续写一段", () => {
+      const r = (a) => a[Math.floor(Math.random() * a.length)];
+      ta.value = (ta.value + (ta.value ? r(MIDDLES) : r(STARTERS)) + r(MIDDLES)).slice(0, 3000);
+    }));
+    card.appendChild(h("div", { className: "sub" }, "写得越丰富评分越高"));
+  }
+
+  const priceInput = h("input", { className: "input", type: "number", placeholder: createKind === "book" ? "单本定价（默认 39）" : "原作标价（默认 3000）" });
+  card.appendChild(priceInput);
+  card.appendChild(elBtn("完成作品", () => {
+    act("create", { kind: createKind, title: titleInput.value, genre: createKind === "book" ? "小说" : "", content: createKind === "book" ? "" : "dummy_art_content_data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", price: Number(priceInput.value) || 0 });
+  }, { gold: true, disabled: busy }));
+  frag.appendChild(card);
+
+  // My works
+  frag.appendChild(elH("📚 我的作品（" + state.works.length + "）"));
+  const grid = elGrid();
+  for (const w of state.works) {
+    const item = h("div", { className: "card flex flex-col gap-1" });
+    item.appendChild(h("b", { className: "text-amber-200" }, "《" + w.title + "》"));
+    item.appendChild(h("div", { className: "sub" }, w.genre + " · 评分 " + w.quality + " · 定价 " + fmt(w.price) + "\n" + (w.kind === "book" ? "销量 " + w.sold.toLocaleString() + " 本" : w.sold ? "原作已售出" : "待售") + " · 收入 " + fmt(w.earned)));
+    if (w.kind === "book") {
+      const det = h("details", { className: "sub" });
+      det.appendChild(h("summary", {}, "阅读"));
+      det.appendChild(h("p", { style: { maxHeight: "10rem", overflowY: "auto", whiteSpace: "pre-wrap" } }, w.content));
+      item.appendChild(det);
+    }
+    item.appendChild(h("div", { className: "mt-auto flex gap-1" },
+      elBtn(w.kind === "art" ? "拍卖" : w.listed ? "下架" : "出版上架", () => act("listWork", { id: w.id }), { gold: true, disabled: w.kind === "art" && !!w.sold }),
+      elBtn("删", () => act("deleteWork", { id: w.id }))
+    ));
+    grid.appendChild(item);
+  }
+  frag.appendChild(grid);
+  return frag;
+}
+
+function renderOutdoor() {
+  const frag = document.createDocumentFragment();
+  const gunCity = GUN_CITIES[state.city];
+  const hunts = HUNTS[state.city];
+  frag.appendChild(elH("🎯 合法射击与持枪（" + CITIES[state.city].name + "）"));
+
+  if (gunCity) {
+    const card = h("div", { className: "card mb-2" });
+    card.appendChild(h("div", { className: "sub" }, gunCity.law + (GUN_RESIDENT.includes(state.city) ? "（需先取得当地居留许可）" : "")));
+    card.appendChild(h("div", { className: "mt-2 flex flex-wrap gap-2" },
+      state.licenses[state.city] ? elBtn("✅ 已持证", null, { disabled: true }) : elBtn("申请许可/执照", () => { act("gunLicense"); go("cases"); }, { gold: true }),
+      elBtn("靶场体验 ¥600", () => act("range"))
+    ));
+    frag.appendChild(card);
+
+    const grid = elGrid();
+    for (const g of GUNS) {
+      grid.appendChild(elCard(g.name, fmt(g.price),
+        [elBtn("持证购买", () => act("gunBuy", { id: g.id }), { disabled: !state.licenses[state.city] || state.guns.includes(state.city + ":" + g.id) })]
+      ));
+    }
+    frag.appendChild(grid);
+  } else {
+    frag.appendChild(elCard("这里平民不能买枪", "可合法购买的地方：休斯敦、阿拉斯加、苏黎世、布拉格、皇后镇",
+      [elBtn("去那边", () => go("travel")), state.city === "windhoek" ? elBtn("靶场体验", () => act("range")) : null]
+    ));
+  }
+
+  if (state.guns.length > 0) {
+    frag.appendChild(elH("🔐 我的登记枪支"));
+    const grid = elGrid();
+    for (const k of state.guns) {
+      const [city, id] = k.split(":");
+      grid.appendChild(elCard(GUNS.find(g => g.id === id)?.name, "存放于" + CITIES[city].name,
+        [elBtn("合法转让", () => act("gunSell", { key: k }), { disabled: city !== state.city })]
+      ));
+    }
+    frag.appendChild(grid);
+  }
+
+  frag.appendChild(elH("🦌 狩猎与钓鱼"));
+  const hGrid = elGrid();
+  if (hunts) for (const hu of hunts) {
+    hGrid.appendChild(elCard(hu.name, fmt(hu.fee) + " · 成功率约 " + Math.round(hu.rate * 100) + "% · " + hu.note,
+      [elBtn("出发(4天)", () => act("hunt", { id: hu.id }), { gold: true })]
+    ));
+  }
+  hGrid.appendChild(elCard("海钓/溪钓", "需海钓装备 · 沿海城市 · ¥500", [elBtn("抛竿", () => act("fish"))]));
+  frag.appendChild(hGrid);
+  if (!hunts) frag.appendChild(elNote("合法狩猎地：休斯敦、阿拉斯加、皇后镇、纳米比亚。"));
+
+  if (state.trophies.length > 0) {
+    frag.appendChild(elH("🏆 收获"));
+    const tGrid = elGrid();
+    for (let i = 0; i < state.trophies.length; i++) {
+      const t = state.trophies[i];
+      const name = t.split("@")[0], val = Number(t.split("@")[1]);
+      tGrid.appendChild(elCard(name, "估值 " + fmt(val), [elBtn("卖出", () => act("sellTrophy", { i }))]));
+    }
+    frag.appendChild(tGrid);
+  }
+  return frag;
+}
+
+function renderNation() {
+  const frag = document.createDocumentFragment();
+  const tabs = ["我的国家", "买岛买地", "历史上的领土交易"];
+  const tabBar = h("div", { className: "tab-bar" });
+  tabs.forEach((t, i) => tabBar.appendChild(elBtn(t, () => { nationTab = i; render(); }, { gold: nationTab === i })));
+  frag.appendChild(tabBar);
+
+  if (nationTab === 1) {
+    frag.appendChild(elNote("现实规则：个人可以在允许外资的国家购买私人岛屿，得到的是土地产权；主权仍属原国家。"));
+    const grid = elGrid();
+    for (const i of ISLANDS) {
+      grid.appendChild(elCard("🏝️ " + i.name, fmt(i.price) + " · 约 " + (i.size / 10000).toLocaleString() + " 公顷",
+        [state.islands.includes(i.id) ? elBtn("✅ 已拥有", null, { disabled: true }) : elBtn("开始收购", () => { act("buyIsland", { id: i.id }); go("cases"); }, { gold: true })]
+      ));
+    }
+    frag.appendChild(grid);
+  }
+  if (nationTab === 2) {
+    const histDiv = h("div", { className: "mt-2 space-y-2" });
+    for (const [y, t, d] of HISTORY) {
+      histDiv.appendChild(h("div", { className: "card" }, h("b", { className: "text-amber-200" }, y + " · " + t), h("div", { className: "sub" }, d)));
+    }
+    histDiv.appendChild(elNote("历史上的成功交割都发生在主权国家之间。"));
+    frag.appendChild(histDiv);
+  }
+  if (nationTab === 0) {
+    const n = state.nation;
+    if (!n) {
+      const card = h("div", { className: "card mt-3 flex flex-col gap-2" });
+      card.appendChild(h("b", { className: "text-amber-200" }, "🏳️ 独立建国（建国费 ¥200 万）"));
+      if (!state.islands.length) {
+        card.appendChild(h("div", { className: "sub" }, "先到"买岛买地"拥有一座岛。"));
+      } else {
+        const nameInput = h("input", { className: "input", placeholder: "国名", maxLength: "20" });
+        card.appendChild(nameInput);
+        const flagSelect = h("select", { className: "input" });
+        for (const f of ["🦅", "🐉", "🌊", "⭐", "🌴", "👑", "🦁"]) flagSelect.appendChild(h("option", { value: f }, f));
+        card.appendChild(flagSelect);
+        const islandSelect = h("select", { className: "input" });
+        islandSelect.appendChild(h("option", { value: "" }, "选择首都岛屿"));
+        for (const id of state.islands) islandSelect.appendChild(h("option", { value: id }, ISLANDS.find(i => i.id === id)?.name));
+        card.appendChild(islandSelect);
+        card.appendChild(elBtn("宣告成立", () => {
+          act("found_nation", { name: nameInput.value, flag: flagSelect.value, gov: "共和制", island: islandSelect.value });
+        }, { gold: true }));
+      }
+      frag.appendChild(card);
+    } else {
+      const card = h("div", { className: "card mt-3 text-center" });
+      card.appendChild(h("div", { className: "text-5xl" }, n.flag));
+      card.appendChild(h("b", { className: "text-xl text-amber-200" }, n.name));
+      card.appendChild(h("div", { className: "sub" }, n.gov + " · 人口 " + n.pop.toLocaleString() + " · 获承认 " + n.recog.length + " 国"));
+      card.appendChild(h("div", { className: "mt-2 flex flex-wrap justify-center gap-2" },
+        elBtn("招募居民 ¥10万", () => act("passport")),
+        elBtn(state.fiction ? "架空模式：开" : "架空模式：关", () => act("fiction"), { gold: state.fiction }),
+        elBtn("申请加入联合国", () => act("joinUN"))
+      ));
+      frag.appendChild(card);
+
+      frag.appendChild(elH("🏗️ 国家建设"));
+      const bGrid = elGrid();
+      for (const b of BUILDINGS) {
+        bGrid.appendChild(elCard(b.name, fmt(b.cost) + " · 月收入 " + fmt(b.income) + " · 人口+" + b.pop,
+          [elBtn(n.buildings.includes(b.id) ? "✅ 已建" : "建设", () => act("build", { id: b.id }), { disabled: n.buildings.includes(b.id) })]
+        ));
+      }
+      frag.appendChild(bGrid);
+
+      frag.appendChild(elH("🤝 外交（仅架空模式）"));
+      const dGrid = elGrid();
+      for (const a of ALLIES) {
+        dGrid.appendChild(elCard(a, n.recog.includes(a) ? "已建交" : "访问费 ¥500万",
+          [elBtn("建交谈判", () => act("diplomacy", { ally: a }), { disabled: n.recog.includes(a) })]
+        ));
+      }
+      frag.appendChild(dGrid);
+    }
+  }
+  return frag;
+}
+
+function renderVip() {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(elH("👑 VIP 中心"));
+  const grid = elGrid();
+  for (const v of VIPS) {
+    const on = hasVip(state, v.id);
+    grid.appendChild(elCard(v.name, fmt(v.price) + " / " + v.days + " 天\n" + v.perk + (on ? "\n剩余 " + (state.vip[v.id] - state.day) + " 天" : ""),
+      [elBtn(on ? "续费" : "开通", () => act("vip", { id: v.id }), { gold: !on })]
+    ));
+  }
+  frag.appendChild(grid);
+  return frag;
+}
+
+function renderLife() {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(elH("❤️ 健康与生活"));
+  const hg = elGrid();
+  hg.appendChild(elCard("休息一天", "健康+8 快乐+3", [elBtn("睡觉", () => act("rest"))]));
+  hg.appendChild(elCard("健身房", "¥200 · 健康+5", [elBtn("锻炼", () => act("gym"))]));
+  hg.appendChild(elCard("医院", state.plans.insurance ? "有医疗险 · ¥300" : "¥3,000 · 健康+40", [elBtn("就诊", () => act("hospital"))]));
+  frag.appendChild(hg);
+
+  frag.appendChild(elH("💕 感情与家庭"));
+  const loveTitle = state.love ? state.love.name + " · " + ["暧昧中", "恋人", "配偶"][state.love.stage] + " · 好感 " + state.love.affinity : "单身";
+  const loveSub = "孩子 " + state.kids + " 个（每月养育 ¥1.5万/个）";
+  const loveBtns = [elBtn(state.love ? "约会 ¥5000" : "去社交 ¥2000", () => act("date"))];
+  if (state.love && state.love.stage < 2) loveBtns.push(elBtn(state.love.stage ? "求婚（婚礼¥50万）" : "表白", () => act("propose"), { gold: true }));
+  if (state.love?.stage === 2) loveBtns.push(elBtn("生育/领养", () => act("kid")));
+  frag.appendChild(elCard(loveTitle, loveSub, loveBtns));
+
+  frag.appendChild(elH("🐾 宠物 " + state.pets.join("")));
+  const pGrid = elGrid();
+  for (let i = 0; i < PETS.length; i++) {
+    const [icon, name, price] = PETS[i];
+    pGrid.appendChild(elCard(icon + " " + name, fmt(price) + " · 每月 ¥2000", [elBtn("带回家", () => act("pet", { i }))]));
+  }
+  frag.appendChild(pGrid);
+
+  frag.appendChild(elH("🎓 进修"));
+  const dGrid = elGrid();
+  for (const d of DEGREES) {
+    dGrid.appendChild(elCard(d.name, fmt(d.price) + " · " + d.days + " 天 · 经验+" + d.exp + "月",
+      [elBtn(state.degrees.includes(d.id) ? "✅" : "报读", () => act("degree", { id: d.id }), { disabled: state.degrees.includes(d.id) })]
+    ));
+  }
+  frag.appendChild(dGrid);
+
+  frag.appendChild(elH("🎗️ 慈善（累计 " + fmt(state.donated) + "）"));
+  const donateInput = h("input", { className: "input flex-1", type: "number", value: "100000" });
+  frag.appendChild(h("div", { className: "card flex gap-2" }, donateInput, elBtn("捐款", () => act("donate", { amount: Number(donateInput.value) }), { gold: true })));
+
+  frag.appendChild(elH("🏆 富豪榜（虚构人物）"));
+  const me = netWorth(state);
+  const rank = [...NPC_RICH, [state.name + "（你）", me]].sort((a, b) => b[1] - a[1]);
+  const rankDiv = h("div", { className: "card space-y-1 text-sm" });
+  for (let i = 0; i < rank.length; i++) {
+    const isMe = rank[i][0].endsWith("（你）");
+    rankDiv.appendChild(h("div", { className: "flex justify-between", style: isMe ? { fontWeight: "700", color: "#fcd34d" } : {} },
+      h("span", {}, (i + 1) + ". " + rank[i][0]),
+      h("span", {}, fmt(rank[i][1]))
+    ));
+  }
+  frag.appendChild(rankDiv);
+
+  frag.appendChild(elH("🎖️ 成就"));
+  const achievements = [
+    ["🏠 有房一族", state.owned.some(a => a.type === "house")],
+    ["🛫 私人飞机", state.owned.some(a => a.type === "plane")],
+    ["🛥️ 游艇玩家", state.owned.some(a => a.type === "yacht")],
+    ["🌏 环球签证", Object.keys(state.visas).length >= 4],
+    ["🏢 上市公司", !!state.company?.listed],
+    ["🏝️ 岛主", state.islands.length > 0],
+    ["🏳️ 开国元首", !!state.nation],
+    ["📖 畅销作家", state.works.some(w => w.sold >= 10000)],
+    ["📣 百万粉丝", Object.values(state.followers).some(v => v >= 1e6)],
+    ["❤️ 大慈善家", state.donated >= 1e7],
+    ["💍 成家", state.love?.stage === 2],
+    ["💰 十亿身家", me >= 1e9],
+  ];
+  const achDiv = h("div", { className: "flex flex-wrap gap-1" });
+  for (const [t, ok] of achievements) {
+    achDiv.appendChild(h("span", { className: "achievement " + (ok ? "ok" : "no") }, t));
+  }
+  frag.appendChild(achDiv);
+  return frag;
+}
+
+function renderCasino() {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(elH("🃏 百家乐（虚拟货币）"));
+  const card = h("div", { className: "card" });
+
+  // Display
+  card.appendChild(h("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr", textAlign: "center" } },
+    h("div", {}, "🏛 庄 " + (casinoRound?.b ?? "-")),
+    h("div", {}, "👤 闲 " + (casinoRound?.p ?? "-"))
+  ));
+
+  // Cards display
+  if (casinoRound) {
+    const handDiv = (cards) => {
+      const div = h("div", { className: "mt-1 flex justify-center gap-1", style: { minHeight: "4rem" } });
+      for (const c of cards) {
+        div.appendChild(h("div", {
+          style: { display: "grid", placeItems: "center", height: "4rem", width: "2.75rem", borderRadius: ".375rem", background: "#fafaf9", fontWeight: "700", color: "♥♦".includes(c.suit) ? "#dc2626" : "#1c1917" }
+        }, c.rank + c.suit));
+      }
+      return div;
+    };
+    const resultDiv = h("div", { style: { textAlign: "center", margin: ".5rem 0", fontSize: "1.125rem", fontWeight: "700", color: casinoRound.net > 0 ? "#34d399" : casinoRound.net < 0 ? "#f87171" : "#fcd34d" } },
+      casinoDealing ? "开牌中…" : (casinoRound.winner === "tie" ? "和局" : ({ banker: "庄", player: "闲" }[casinoRound.winner]) + "胜！") + (casinoRound.net > 0 ? " 赢 " + fmt(casinoRound.net) : casinoRound.net < 0 ? " 输 " + fmt(-casinoRound.net) : " 退还本金")
+    );
+    card.appendChild(handDiv(casinoRound.banker));
+    card.appendChild(handDiv(casinoRound.player));
+    card.appendChild(resultDiv);
+  } else {
+    card.appendChild(h("div", { style: { textAlign: "center", margin: ".5rem 0", fontSize: "1.125rem", fontWeight: "700" } }, casinoDealing ? "开牌中…" : "请下注"));
+    // Face down cards
+    const faceDown = h("div", { className: "mt-1 flex justify-center gap-1", style: { minHeight: "4rem" } });
+    for (let i = 0; i < 4; i++) faceDown.appendChild(h("div", { style: { height: "4rem", width: "2.75rem", borderRadius: ".375rem", border: "1px solid #fbbf24", background: "#1e3a5f" } }));
+    card.appendChild(faceDown);
+  }
+
+  // Side selection
+  card.appendChild(h("div", { style: { display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: ".375rem" } },
+    elBtn("庄 1:0.95", () => { casinoSide = "banker"; render(); }, { gold: casinoSide === "banker" }),
+    elBtn("和 1:8", () => { casinoSide = "tie"; render(); }, { gold: casinoSide === "tie" }),
+    elBtn("闲 1:1", () => { casinoSide = "player"; render(); }, { gold: casinoSide === "player" })
+  ));
+
+  // Bet selection
+  const bets = [100, 1000, 10000, 100000, 1000000, 10000000, 100000000];
+  const betDiv = h("div", { className: "mt-2", style: { display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: ".375rem" } });
+  for (const v of bets) {
+    betDiv.appendChild(elBtn(v >= 1e8 ? "1亿" : v >= 1e4 ? (v / 1e4) + "万" : v, () => { casinoBet = v; render(); }, { gold: casinoBet === v }));
+  }
+  betDiv.appendChild(elBtn("🔥梭哈", () => { casinoBet = Math.floor(state.balance); render(); }));
+  card.appendChild(betDiv);
+
+  // Deal button
+  card.appendChild(elBtn("发牌（下注 " + fmt(casinoBet) + "）", async () => {
+    if (busy || casinoDealing || casinoBet < 1 || casinoBet > state.balance) return;
+    casinoDealing = true; casinoRound = null; render();
+    const out = act("baccarat", { side: casinoSide, bet: casinoBet }, true);
+    if (out) {
+      await new Promise(r => setTimeout(r, 600));
+      casinoRound = out.data;
+    }
+    casinoDealing = false;
+    render();
+  }, { gold: true, disabled: busy || casinoDealing || casinoBet < 1 || casinoBet > state.balance }));
+  frag.appendChild(card);
+  frag.appendChild(elNote("百家乐长期必然是亏的。这里只是虚拟货币小游戏。"));
+  return frag;
+}
+
+function renderSettings() {
+  const frag = document.createDocumentFragment();
+  frag.appendChild(elH("🔧 修改器 & 存档"));
+  frag.appendChild(elNote("进度自动保存在浏览器本地存储。"));
+
+  const card = h("div", { className: "card space-y-3" });
+
+  // Balance
+  const balInput = h("input", { className: "input", type: "number", value: "1000000000" });
+  card.appendChild(h("div", { className: "flex flex-wrap gap-2" }, balInput, elBtn("设置余额", () => act("setBalance", { amount: Number(balInput.value) }))));
+
+  // Name
+  const nameInput = h("input", { className: "input", value: state.name, maxLength: "16" });
+  card.appendChild(h("div", { className: "flex flex-wrap gap-2" }, nameInput, elBtn("改昵称", () => act("rename", { name: nameInput.value }))));
+
+  // Quick actions
+  card.appendChild(h("div", { className: "flex flex-wrap gap-2" },
+    elBtn("快乐健康全满", () => act("maxStats")),
+    elBtn("百家乐压啥中啥：" + (state.cheat ? "开" : "关"), () => act("cheat"), { gold: state.cheat }),
+    elBtn("向家里求助", () => act("help")),
+    elBtn("🗑️ 重新开始", () => { if (confirm("确认清空重来？")) act("reset"); })
+  ));
+  frag.appendChild(card);
+  frag.appendChild(elNote("价格、税费与规则参考现实并大幅简化，行情为模拟数据，仅供游戏。"));
+  return frag;
+}
+
+// ========== MAIN RENDER ==========
+function render() {
+  const app = document.getElementById("app");
+  app.innerHTML = "";
+
+  if (!state) { loadState(); }
+
+  // Header
+  const header = h("header");
+  header.appendChild(h("div", { className: "flex justify-between font-bold text-amber-300" },
+    h("span", {}, "🌍 世界生活模拟器 · 富豪版"),
+    h("span", { className: "text-sm" }, "第 " + (state.day + 1) + " 天")
+  ));
+  const stats = h("div", { className: "header-stats" });
+  const statItems = [
+    ["💰 现金", fmt(state.balance)], ["😊 快乐", state.happiness],
+    ["❤️ 健康", state.health], ["📍 位置", CITIES[state.city].name]
+  ];
+  for (const [k, v] of statItems) {
+    stats.appendChild(h("div", {}, k, h("b", {}, String(v))));
+  }
+  header.appendChild(stats);
+  app.appendChild(header);
+
+  // Page content
+  const main = h("main");
+  const NAV = ["home", "ai", "cases", "phone", "computer"];
+  if (currentPage !== "home" && !NAV.includes(currentPage)) {
+    main.appendChild(elBtn("‹ 首页", () => go("home")));
+  }
+
+  switch (currentPage) {
+    case "home": main.appendChild(renderHome()); break;
+    case "ai": main.appendChild(renderAI()); break;
+    case "cases": main.appendChild(renderCases()); break;
+    case "phone": main.appendChild(renderPhone()); break;
+    case "computer": main.appendChild(renderComputer()); break;
+    case "travel": main.appendChild(renderTravel()); break;
+    case "fun": main.appendChild(renderFun()); break;
+    case "shop": main.appendChild(renderShop()); break;
+    case "invest": main.appendChild(renderInvest()); break;
+    case "work": main.appendChild(renderWork()); break;
+    case "create": main.appendChild(renderCreate()); break;
+    case "outdoor": main.appendChild(renderOutdoor()); break;
+    case "nation": main.appendChild(renderNation()); break;
+    case "vip": main.appendChild(renderVip()); break;
+    case "life": main.appendChild(renderLife()); break;
+    case "casino": main.appendChild(renderCasino()); break;
+    case "settings": main.appendChild(renderSettings()); break;
+    default: main.appendChild(renderHome());
+  }
+  app.appendChild(main);
+
+  // Bottom nav
+  const nav = h("nav");
+  const NAV_ITEMS = [
+    { id: "home", name: "首页", icon: "🏠" },
+    { id: "ai", name: "超级AI", icon: "🤖" },
+    { id: "cases", name: "办事", icon: "🗂️" },
+    { id: "phone", name: "手机", icon: "📱" },
+    { id: "computer", name: "电脑", icon: "🖥️" },
+  ];
+  const stuck = state.cases.some(c => c.stuck);
+  for (const n of NAV_ITEMS) {
+    const btn = h("button", {
+      className: currentPage === n.id ? "active" : "",
+      onClick: () => go(n.id),
+      style: { position: "relative" }
+    },
+      h("div", { className: "icon" }, n.icon),
+      n.name
+    );
+    if (n.id === "cases" && stuck) {
+      const dot = h("span", { className: "red-dot" });
+      btn.appendChild(dot);
+    }
+    nav.appendChild(btn);
+  }
+  app.appendChild(nav);
+
+  saveState();
+}
+
+// Keyboard handling
+document.addEventListener("keydown", (e) => {
+  const keys = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
+  const d = keys[e.key];
+  if (!d) return;
+  if (currentPage === "computer" && computerTab === 0) {
+    if (activeGame === "snake") turn(d);
+    else if (activeGame === "2048" && g2048Game) {
+      // Trigger 2048 move via re-render
+    }
+  }
+});
+
+// Init
+loadState();
+render();
+</script>
+</body>
+</html>
