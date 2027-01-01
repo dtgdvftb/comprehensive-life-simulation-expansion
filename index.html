@@ -989,11 +989,11 @@ function runAction(s, type, args = {}) {
       s.city = id; addHappy(s, 5); pass(s, 1);
       return "✈️ 已抵达" + CITIES[id].name;
     },
-    visa() { const v = str("item"); if (!Object.hasOwn(VISAS, v)) fail("没有这种签证"); openCase(s, "visa", v); return "已立案，去"办事"里推进"; },
-    permit() { openCase(s, "permit", "permit"); return "已立案，去"办事"里推进"; },
+    visa() { const v = str("item"); if (!Object.hasOwn(VISAS, v)) fail("没有这种签证"); openCase(s, "visa", v); return "已立案，去「办事」里推进"; },
+    permit() { openCase(s, "permit", "permit"); return "已立案，去「办事」里推进"; },
     gunLicense() { inCity(s, Object.keys(GUN_CITIES)); openCase(s, "gun", "gun"); return "持枪许可申请已立案"; },
     buyIsland() { const i = find(ISLANDS, str("id")); openCase(s, "island", i.id); return "购岛流程已立案"; },
-    buyAsset() { const type = str("type"); if (!TYPES.includes(type)) fail("没有这类资产"); openCase(s, type, type); return "已立案，去"办事"里推进"; },
+    buyAsset() { const type = str("type"); if (!TYPES.includes(type)) fail("没有这类资产"); openCase(s, type, type); return "已立案，去「办事」里推进"; },
     step() { return stepCase(s, str("id")); },
     solve() { return solveCase(s, str("id")); },
     auto() { return autoCase(s, str("id")); },
@@ -2228,7 +2228,7 @@ function renderNation() {
       const card = h("div", { className: "card mt-3 flex flex-col gap-2" });
       card.appendChild(h("b", { className: "text-amber-200" }, "🏳️ 独立建国（建国费 ¥200 万）"));
       if (!state.islands.length) {
-        card.appendChild(h("div", { className: "sub" }, "先到"买岛买地"拥有一座岛。"));
+        card.appendChild(h("div", { className: "sub" }, "先到「买岛买地」拥有一座岛。"));
       } else {
         const nameInput = h("input", { className: "input", placeholder: "国名", maxLength: "20" });
         card.appendChild(nameInput);
